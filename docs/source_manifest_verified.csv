@@ -1,0 +1,10 @@
+file_name,source_url,download_date,file_size_bytes,file_size_mib,sha256
+collisions_2023.csv,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,19790001,18.873,0c01d4194b4e4c5e1b242a43c633bc30e22cf16e8becca698e63a37f71410cfa
+casualties_2023.csv,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,11012867,10.503,83e509384d877535bcd566772d029a1408568114fe51a5ed66c89b677b94a46e
+collisions_2024.csv,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,19208488,18.319,32a78f4662e309160f37b1ea2b82017e85e07b62a022d680da7140e88706a17c
+casualties_2024.csv,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,10439101,9.956,838aad605a6ac638973f09248ef3a730dbd1de30ac8fc79dfd536e7d4a47b0f8
+collisions_2025.csv,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,19349153,18.453,e699c19bdb82e47e449b6f3381ac87631865f6a31cef118c9955ba80ca870e2b
+casualties_2025.csv,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,10318523,9.841,b343039991f63f526bbcac0a5e6102e3a6e4c0b65d077e3ae37dbd53d1a7319a
+road_safety_data_guide.xlsx,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,85112,0.081,51b08606ef3dad1ae5d4c8726241b022fc8e4bbdc910ef0e5cc2fb92b054fc12
+severity_adjustment_guidance.docx,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,18111,0.017,9a0db9e666e696a8c4e61dd6c1eccd0d957e0a5871cd7c4439d43b63893bced8
+understanding_historical_road_safety_data.docx,https://www.gov.uk/government/statistical-data-sets/road-safety-open-data,2026-10-22,20575,0.02,99810e80f8ae2bc0fb81a94c954efcc36ed4e94e15fd968f1c9eb0e46026706b
