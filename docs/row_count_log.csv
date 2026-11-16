@@ -1,0 +1,7 @@
+entity,source_file,source_year,source_rows,prepared_rows,excluded_rows,exclusion_reason
+collision,collisions_2023.csv,2023,104258,104258,0,
+collision,collisions_2024.csv,2024,100927,100927,0,
+collision,collisions_2025.csv,2025,101525,101525,0,
+casualty,casualties_2023.csv,2023,132977,132977,0,
+casualty,casualties_2024.csv,2024,128272,128272,0,
+casualty,casualties_2025.csv,2025,127883,127883,0,
