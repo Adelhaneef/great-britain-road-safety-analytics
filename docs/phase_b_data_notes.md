@@ -911,3 +911,11 @@ The workbook search did not find an e-scooter reference in the `2011_to_2024_con
 ### Decision
 
 The field's meaning is documented, but its historical comparability remains unconfirmed. Preserve the field and its original values. Do not interpret the difference in flagged counts across years as a confirmed trend until the introduction date and historical-data treatment are clarified.
+
+### Follow-up: E-Scooter Historical Availability
+
+The supplied `understanding_historical_road_safety_data.docx` explains that certain newly introduced fields have not been backdated because of historical-data joining limitations (paragraph 20). However, neither this document nor `severity_adjustment_guidance.docx` specifically explains the e-scooter flag's introduction date or its presence in the 2023 and 2024 casualty files.
+
+The discrepancy therefore remains unresolved.
+
+**Final decision:** Preserve the field and its original values. Do not assume that the 2023–2025 values are directly comparable. Before using this field to report a year-on-year trend, seek field-specific confirmation from the relevant official data documentation or data provider.
