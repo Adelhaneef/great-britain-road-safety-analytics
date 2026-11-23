@@ -65,6 +65,7 @@ The difference is expressed in percentage points (pp), not percentage growth.
 
 Note: Share changes are calculated from the displayed two-decimal percentages. Any apparent change should be interpreted descriptively.
 
+
 ## 4. Key observations
 
 ### 4.1 F-01 — Highest recorded KSI burden
