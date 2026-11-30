@@ -170,4 +170,21 @@ It does not establish a general trend across all Great Britain road collisions o
 
 ### 6.3 Absolute counts do not necessarily move in the same direction as severity share
 
-F-03 and F-10 both
+F-03 and F-10 both recorded lower KSI casualty counts in 2025 than in 2023, while their KSI shares increased.
+
+- F-03: KSI casualties decreased from 3,100 to 2,961, while KSI share increased from 23.84% to 26.21%.
+- F-10: KSI casualties decreased from 644 to 626, while KSI share increased from 17.39% to 18.75%.
+
+These observations demonstrate that absolute casualty burden and severity composition can move in different directions.
+
+Both measures should therefore be considered together when interpreting recorded road-safety patterns.
+
+The findings do not establish changes in exposure-adjusted road-user risk or causal relationships.
+
+## 7. Conclusion
+
+The annual interpretation of the ten shortlisted configurations identifies several distinct reasons for further road-safety investigation, including substantial recorded KSI burden, elevated severity shares, and changes in recorded casualty composition across years.
+
+All findings remain descriptive and must be interpreted alongside the documented screening methodology, data-quality limitations, reporting considerations, and absence of exposure denominators.
+
+The results support evidence-based follow-up investigations and will inform the Investigation Priorities page of the Power BI report.
