@@ -1,0 +1,120 @@
+﻿// Phase H4 - Relationship and filter propagation
+// Expected: 12 PASS results
+
+EVALUATE
+VAR Checks =
+    UNION(
+        ROW(
+            "Check", "01 - Date filter: collisions 2025",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCollisions),
+                DimDate[Year] = 2025
+            ),
+            "Expected", 101525
+        ),
+        ROW(
+            "Check", "02 - Date filter: casualties 2025",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCasualties),
+                DimDate[Year] = 2025
+            ),
+            "Expected", 127883
+        ),
+        ROW(
+            "Check", "03 - Date filter: KSI 2025",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCasualties),
+                DimDate[Year] = 2025,
+                FactCasualties[casualty_severity] IN {1, 2}
+            ),
+            "Expected", 29296
+        ),
+        ROW(
+            "Check", "04 - Road context: collisions at 60 mph",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCollisions),
+                FactCollisions[speed_limit] = 60
+            ),
+            "Expected", 38147
+        ),
+        ROW(
+            "Check", "05 - Road context: KSI at 60 mph",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCasualties),
+                FactCollisions[speed_limit] = 60,
+                FactCasualties[casualty_severity] IN {1, 2}
+            ),
+            "Expected", 16106
+        ),
+        ROW(
+            "Check", "06 - Combined year and road-user filter",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCasualties),
+                DimDate[Year] = 2025,
+                FactCasualties[road_user_group] = "Motorcyclists"
+            ),
+            "Expected", 15447
+        ),
+        ROW(
+            "Check", "07 - No reverse casualty filtering",
+            "Actual", CALCULATE(
+                COUNTROWS(FactCollisions),
+                DimDate[Year] = 2025,
+                FactCasualties[road_user_group] = "Motorcyclists"
+            ),
+            "Expected", 101525
+        ),
+        ROW(
+            "Check", "08 - District evidence remains fixed",
+            "Actual", CALCULATE(
+                SUM(DistrictRecurrence[total_ksi]),
+                DimDate[Year] = 2025
+            ),
+            "Expected", 84592
+        ),
+        ROW(
+            "Check", "09 - Investigation evidence remains fixed",
+            "Actual", CALCULATE(
+                SUM(InvestigationShortlist[ksi_casualties]),
+                DimDate[Year] = 2025
+            ),
+            "Expected", 65619
+        ),
+        ROW(
+            "Check", "10 - Candidate F-05 annual records",
+            "Actual", CALCULATE(
+                COUNTROWS(InvestigationAnnual),
+                InvestigationShortlist[candidate_id] = "F-05"
+            ),
+            "Expected", 3
+        ),
+        ROW(
+            "Check", "11 - Candidate F-05 annual KSI",
+            "Actual", CALCULATE(
+                SUM(InvestigationAnnual[ksi_casualties]),
+                InvestigationShortlist[candidate_id] = "F-05"
+            ),
+            "Expected", 3934
+        ),
+        ROW(
+            "Check", "12 - Investigation annual evidence remains fixed",
+            "Actual", CALCULATE(
+                SUM(InvestigationAnnual[ksi_casualties]),
+                DimDate[Year] = 2025
+            ),
+            "Expected", 65619
+        )
+    )
+RETURN
+    ADDCOLUMNS(
+        Checks,
+        "Difference", [Actual] - [Expected],
+        "Status",
+            IF(
+                NOT ISBLANK([Actual])
+                    && [Actual] = [Expected],
+                "PASS",
+                "FAIL"
+            )
+    )
+ORDER BY [Check]

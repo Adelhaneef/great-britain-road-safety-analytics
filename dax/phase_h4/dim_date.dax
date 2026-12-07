@@ -1,0 +1,20 @@
+﻿// Phase H4 - Calendar dimension
+// Create using Modeling > New table
+
+DimDate =
+ADDCOLUMNS(
+    CALENDAR(
+        DATE(2023, 1, 1),
+        DATE(2025, 12, 31)
+    ),
+    "Year", YEAR([Date]),
+    "Quarter", "Q" & QUARTER([Date]),
+    "QuarterNumber", QUARTER([Date]),
+    "Month", FORMAT([Date], "MMMM", "en-GB"),
+    "MonthShort", FORMAT([Date], "MMM", "en-GB"),
+    "MonthNumber", MONTH([Date]),
+    "YearMonth", FORMAT([Date], "MMM yyyy", "en-GB"),
+    "YearMonthSort", YEAR([Date]) * 100 + MONTH([Date]),
+    "DayOfWeek", FORMAT([Date], "dddd", "en-GB"),
+    "DayOfWeekNumber", WEEKDAY([Date], 2)
+)

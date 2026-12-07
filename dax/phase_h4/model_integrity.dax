@@ -1,0 +1,111 @@
+﻿// Phase H4 - Model key integrity
+// Expected: 11 PASS results
+
+EVALUATE
+VAR CollisionKeys =
+    DISTINCT(FactCollisions[collision_index])
+
+VAR CasualtyCollisionKeys =
+    DISTINCT(FactCasualties[collision_index])
+
+VAR CasualtyCompositeKeys =
+    SUMMARIZE(
+        FactCasualties,
+        FactCasualties[collision_index],
+        FactCasualties[casualty_reference]
+    )
+
+VAR CandidateKeys =
+    DISTINCT(InvestigationShortlist[candidate_id])
+
+VAR AnnualCandidateKeys =
+    DISTINCT(InvestigationAnnual[candidate_id])
+
+VAR AnnualCompositeKeys =
+    SUMMARIZE(
+        InvestigationAnnual,
+        InvestigationAnnual[candidate_id],
+        InvestigationAnnual[collision_year]
+    )
+
+VAR Checks =
+    UNION(
+        ROW(
+            "Check", "01 - Duplicate collision keys",
+            "Actual", COUNTROWS(FactCollisions)
+                - COUNTROWS(CollisionKeys)
+        ),
+        ROW(
+            "Check", "02 - Duplicate casualty composite keys",
+            "Actual", COUNTROWS(FactCasualties)
+                - COUNTROWS(CasualtyCompositeKeys)
+        ),
+        ROW(
+            "Check", "03 - Unmatched casualty collision keys",
+            "Actual", COUNTROWS(
+                EXCEPT(CasualtyCollisionKeys, CollisionKeys)
+            )
+        ),
+        ROW(
+            "Check", "04 - Collisions without casualties",
+            "Actual", COUNTROWS(
+                EXCEPT(CollisionKeys, CasualtyCollisionKeys)
+            )
+        ),
+        ROW(
+            "Check", "05 - Collisions without calendar match",
+            "Actual", COUNTROWS(
+                FILTER(
+                    FactCollisions,
+                    ISBLANK(RELATED(DimDate[Date]))
+                )
+            )
+        ),
+        ROW(
+            "Check", "06 - Collision and casualty year mismatches",
+            "Actual", COUNTROWS(
+                FILTER(
+                    FactCasualties,
+                    FactCasualties[collision_year]
+                        <> RELATED(FactCollisions[collision_year])
+                )
+            )
+        ),
+        ROW(
+            "Check", "07 - Duplicate shortlist candidate keys",
+            "Actual", COUNTROWS(InvestigationShortlist)
+                - COUNTROWS(CandidateKeys)
+        ),
+        ROW(
+            "Check", "08 - Unmatched annual candidate keys",
+            "Actual", COUNTROWS(
+                EXCEPT(AnnualCandidateKeys, CandidateKeys)
+            )
+        ),
+        ROW(
+            "Check", "09 - Duplicate candidate-year keys",
+            "Actual", COUNTROWS(InvestigationAnnual)
+                - COUNTROWS(AnnualCompositeKeys)
+        ),
+        ROW(
+            "Check", "10 - Candidates without annual records",
+            "Actual", COUNTROWS(
+                EXCEPT(CandidateKeys, AnnualCandidateKeys)
+            )
+        ),
+        ROW(
+            "Check", "11 - Duplicate district keys",
+            "Actual", COUNTROWS(DistrictRecurrence)
+                - DISTINCTCOUNT(DistrictRecurrence[district_code])
+        )
+    )
+RETURN
+    SELECTCOLUMNS(
+        Checks,
+        "Check", [Check],
+        "Actual", COALESCE([Actual], 0),
+        "Expected", 0,
+        "Status",
+            IF(COALESCE([Actual], 0) = 0, "PASS", "FAIL")
+    )
+ORDER BY [Check]

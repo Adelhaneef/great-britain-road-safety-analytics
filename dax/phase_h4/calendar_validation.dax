@@ -1,0 +1,12 @@
+﻿// Phase H4 - Calendar validation
+// Expected annual days: 365, 366, 365
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimDate[Year],
+    "CalendarDays", COUNTROWS(DimDate),
+    "UniqueDates", DISTINCTCOUNT(DimDate[Date]),
+    "FirstDate", MIN(DimDate[Date]),
+    "LastDate", MAX(DimDate[Date])
+)
+ORDER BY DimDate[Year]
