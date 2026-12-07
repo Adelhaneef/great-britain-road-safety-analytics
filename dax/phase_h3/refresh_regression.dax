@@ -1,0 +1,75 @@
+// Phase H3 - Post-refresh regression validation
+// Expected: 9 PASS results with zero differences
+// Execute after a full Power BI data refresh
+// Execute in Power BI DAX Query view
+
+EVALUATE
+VAR Checks =
+    UNION(
+        ROW(
+            "Check", "01 - Collision rows",
+            "Actual", COUNTROWS(FactCollisions),
+            "Expected", 306710
+        ),
+        ROW(
+            "Check", "02 - Casualty rows",
+            "Actual", COUNTROWS(FactCasualties),
+            "Expected", 389132
+        ),
+        ROW(
+            "Check", "03 - Total KSI casualties",
+            "Actual",
+                CALCULATE(
+                    COUNTROWS(FactCasualties),
+                    FactCasualties[casualty_severity] IN {1, 2}
+                ),
+            "Expected", 84592
+        ),
+        ROW(
+            "Check", "04 - District rows",
+            "Actual", COUNTROWS(DistrictRecurrence),
+            "Expected", 353
+        ),
+        ROW(
+            "Check", "05 - District KSI",
+            "Actual", SUM(DistrictRecurrence[total_ksi]),
+            "Expected", 84592
+        ),
+        ROW(
+            "Check", "06 - Shortlist rows",
+            "Actual", COUNTROWS(InvestigationShortlist),
+            "Expected", 10
+        ),
+        ROW(
+            "Check", "07 - Shortlist KSI",
+            "Actual",
+                SUM(InvestigationShortlist[ksi_casualties]),
+            "Expected", 65619
+        ),
+        ROW(
+            "Check", "08 - Investigation annual rows",
+            "Actual", COUNTROWS(InvestigationAnnual),
+            "Expected", 30
+        ),
+        ROW(
+            "Check", "09 - Investigation annual KSI",
+            "Actual",
+                SUM(InvestigationAnnual[ksi_casualties]),
+            "Expected", 65619
+        )
+    )
+
+RETURN
+    ADDCOLUMNS(
+        Checks,
+        "Difference", [Actual] - [Expected],
+        "Status",
+            IF(
+                NOT ISBLANK([Actual])
+                    && [Actual] = [Expected],
+                "PASS",
+                "FAIL"
+            )
+    )
+
+ORDER BY [Check]

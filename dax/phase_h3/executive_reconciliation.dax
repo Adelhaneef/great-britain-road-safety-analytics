@@ -1,0 +1,96 @@
+// Phase H3 - Executive numerical reconciliation
+// Study period: 2023-2025
+// Compare against validated Python, MySQL and Excel controls
+// Execute in Power BI DAX Query view
+
+EVALUATE
+GENERATE(
+    DATATABLE(
+        "Year", INTEGER,
+        {
+            {2023},
+            {2024},
+            {2025}
+        }
+    ),
+    VAR SelectedYear = [Year]
+
+    VAR CollisionCount =
+        CALCULATE(
+            COUNTROWS(FactCollisions),
+            FactCollisions[collision_year] = SelectedYear
+        )
+
+    VAR FatalCollisions =
+        CALCULATE(
+            COUNTROWS(FactCollisions),
+            FactCollisions[collision_year] = SelectedYear,
+            FactCollisions[collision_severity] = 1
+        )
+
+    VAR SeriousCollisions =
+        CALCULATE(
+            COUNTROWS(FactCollisions),
+            FactCollisions[collision_year] = SelectedYear,
+            FactCollisions[collision_severity] = 2
+        )
+
+    VAR SlightCollisions =
+        CALCULATE(
+            COUNTROWS(FactCollisions),
+            FactCollisions[collision_year] = SelectedYear,
+            FactCollisions[collision_severity] = 3
+        )
+
+    VAR CasualtyCount =
+        CALCULATE(
+            COUNTROWS(FactCasualties),
+            FactCasualties[collision_year] = SelectedYear
+        )
+
+    VAR FatalCasualties =
+        CALCULATE(
+            COUNTROWS(FactCasualties),
+            FactCasualties[collision_year] = SelectedYear,
+            FactCasualties[casualty_severity] = 1
+        )
+
+    VAR SeriousCasualties =
+        CALCULATE(
+            COUNTROWS(FactCasualties),
+            FactCasualties[collision_year] = SelectedYear,
+            FactCasualties[casualty_severity] = 2
+        )
+
+    VAR SlightCasualties =
+        CALCULATE(
+            COUNTROWS(FactCasualties),
+            FactCasualties[collision_year] = SelectedYear,
+            FactCasualties[casualty_severity] = 3
+        )
+
+    VAR KSICasualties =
+        FatalCasualties + SeriousCasualties
+
+    RETURN
+        ROW(
+            "Total Collisions", CollisionCount,
+            "Fatal Collisions", FatalCollisions,
+            "Serious Collisions", SeriousCollisions,
+            "Slight Collisions", SlightCollisions,
+            "Total Casualties", CasualtyCount,
+            "Fatal Casualties", FatalCasualties,
+            "Serious Casualties", SeriousCasualties,
+            "Slight Casualties", SlightCasualties,
+            "KSI Casualties", KSICasualties,
+            "KSI Share Pct",
+                ROUND(
+                    DIVIDE(
+                        KSICasualties,
+                        CasualtyCount
+                    ) * 100,
+                    2
+                )
+        )
+)
+ORDER BY [Year]

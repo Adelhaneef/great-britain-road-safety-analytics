@@ -1,0 +1,171 @@
+// Phase H3 - Automated reporting reconciliation
+// Expected: 24 PASS results with zero differences
+// Reference: validated Phase H1 and H2 numerical controls
+// Execute in Power BI DAX Query view
+
+EVALUATE
+VAR Checks =
+    UNION(
+        ROW(
+            "Check", "01 - Collision rows",
+            "Actual", COUNTROWS(FactCollisions),
+            "Expected", 306710
+        ),
+        ROW(
+            "Check", "02 - Casualty rows",
+            "Actual", COUNTROWS(FactCasualties),
+            "Expected", 389132
+        ),
+        ROW(
+            "Check", "03 - Road-user groups",
+            "Actual",
+                DISTINCTCOUNT(FactCasualties[road_user_group]),
+            "Expected", 11
+        ),
+        ROW(
+            "Check", "04 - District rows",
+            "Actual", COUNTROWS(DistrictRecurrence),
+            "Expected", 353
+        ),
+        ROW(
+            "Check", "05 - District collisions",
+            "Actual", SUM(DistrictRecurrence[total_collisions]),
+            "Expected", 306710
+        ),
+        ROW(
+            "Check", "06 - District casualties",
+            "Actual", SUM(DistrictRecurrence[total_casualties]),
+            "Expected", 389132
+        ),
+        ROW(
+            "Check", "07 - District KSI",
+            "Actual", SUM(DistrictRecurrence[total_ksi]),
+            "Expected", 84592
+        ),
+        ROW(
+            "Check", "08 - District KSI 2023",
+            "Actual", SUM(DistrictRecurrence[ksi_2023]),
+            "Expected", 27654
+        ),
+        ROW(
+            "Check", "09 - District KSI 2024",
+            "Actual", SUM(DistrictRecurrence[ksi_2024]),
+            "Expected", 27642
+        ),
+        ROW(
+            "Check", "10 - District KSI 2025",
+            "Actual", SUM(DistrictRecurrence[ksi_2025]),
+            "Expected", 29296
+        ),
+        ROW(
+            "Check", "11 - District recurrence 3 years",
+            "Actual",
+                CALCULATE(
+                    COUNTROWS(DistrictRecurrence),
+                    DistrictRecurrence[years_in_top_20] = 3
+                ),
+            "Expected", 16
+        ),
+        ROW(
+            "Check", "12 - District recurrence 2 years",
+            "Actual",
+                CALCULATE(
+                    COUNTROWS(DistrictRecurrence),
+                    DistrictRecurrence[years_in_top_20] = 2
+                ),
+            "Expected", 4
+        ),
+        ROW(
+            "Check", "13 - District recurrence 1 year",
+            "Actual",
+                CALCULATE(
+                    COUNTROWS(DistrictRecurrence),
+                    DistrictRecurrence[years_in_top_20] = 1
+                ),
+            "Expected", 4
+        ),
+        ROW(
+            "Check", "14 - District recurrence 0 years",
+            "Actual",
+                CALCULATE(
+                    COUNTROWS(DistrictRecurrence),
+                    DistrictRecurrence[years_in_top_20] = 0
+                ),
+            "Expected", 329
+        ),
+        ROW(
+            "Check", "15 - Shortlist candidates",
+            "Actual", COUNTROWS(InvestigationShortlist),
+            "Expected", 10
+        ),
+        ROW(
+            "Check", "16 - Shortlist collisions",
+            "Actual",
+                SUM(InvestigationShortlist[total_collisions]),
+            "Expected", 227536
+        ),
+        ROW(
+            "Check", "17 - Shortlist casualties",
+            "Actual",
+                SUM(InvestigationShortlist[total_casualties]),
+            "Expected", 288799
+        ),
+        ROW(
+            "Check", "18 - Shortlist KSI",
+            "Actual",
+                SUM(InvestigationShortlist[ksi_casualties]),
+            "Expected", 65619
+        ),
+        ROW(
+            "Check", "19 - Missing coordinate pairs",
+            "Actual",
+                SUM(InvestigationShortlist[missing_coordinates]),
+            "Expected", 11
+        ),
+        ROW(
+            "Check", "20 - Outside approximate bounds",
+            "Actual",
+                SUM(
+                    InvestigationShortlist[outside_approximate_bounds]
+                ),
+            "Expected", 0
+        ),
+        ROW(
+            "Check", "21 - Heathrow records",
+            "Actual",
+                SUM(InvestigationShortlist[heathrow_records]),
+            "Expected", 34
+        ),
+        ROW(
+            "Check", "22 - Investigation annual rows",
+            "Actual", COUNTROWS(InvestigationAnnual),
+            "Expected", 30
+        ),
+        ROW(
+            "Check", "23 - Investigation annual casualties",
+            "Actual",
+                SUM(InvestigationAnnual[total_casualties]),
+            "Expected", 288799
+        ),
+        ROW(
+            "Check", "24 - Investigation annual KSI",
+            "Actual",
+                SUM(InvestigationAnnual[ksi_casualties]),
+            "Expected", 65619
+        )
+    )
+
+RETURN
+    ADDCOLUMNS(
+        Checks,
+        "Difference", [Actual] - [Expected],
+        "Status",
+            IF(
+                NOT ISBLANK([Actual])
+                    && [Actual] = [Expected],
+                "PASS",
+                "FAIL"
+            )
+    )
+
+ORDER BY [Check]

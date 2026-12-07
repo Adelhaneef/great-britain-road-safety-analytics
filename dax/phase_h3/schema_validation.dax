@@ -1,0 +1,17 @@
+// Phase H3 - Final schema validation
+// Expected: 5 reporting tables and 66 columns
+// Execute in Power BI DAX Query view
+
+EVALUATE
+SELECTCOLUMNS(
+    FILTER(
+        INFO.VIEW.COLUMNS(),
+        [DataCategory] <> "RowNumber"
+    ),
+    "TableName", [Table],
+    "ColumnName", [Name],
+    "DataType", [DataType]
+)
+ORDER BY
+    [TableName],
+    [ColumnName]
