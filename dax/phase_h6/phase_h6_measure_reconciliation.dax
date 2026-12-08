@@ -1,0 +1,1504 @@
+// Phase H6 - Reconcile permanent H5 measures against established controls.
+// Sources: H1 blueprint Appendix A/B; H2/H3 validated source counts; Phase G Excel controls where applicable.
+// No DEFINE MEASURE: this query tests measures saved in the PBIX, not query-scoped replacements.
+// Numeric tolerance 1e-8 for exact fractional comparisons; selected context controls rounded explicitly.
+// Results: one summary row per batch plus any failing tests. A blank expected value must be actually BLANK.
+EVALUATE
+VAR __Raw =
+    UNION(
+        UNION(
+            {
+                    ("01 Executive", "All years | Total Collisions", [Total Collisions], 306710),
+                    ("01 Executive", "All years | Fatal Collisions", [Fatal Collisions], 4477),
+                    ("01 Executive", "All years | Serious Collisions", [Serious Collisions], 72196),
+                    ("01 Executive", "All years | Slight Collisions", [Slight Collisions], 230037),
+                    ("01 Executive", "All years | Total Casualties", [Total Casualties], 389132),
+                    ("01 Executive", "All years | Fatal Casualties", [Fatal Casualties], 4764),
+                    ("01 Executive", "All years | Serious Casualties", [Serious Casualties], 79828),
+                    ("01 Executive", "All years | Slight Casualties", [Slight Casualties], 304540),
+                    ("01 Executive", "All years | KSI Casualties", [KSI Casualties], 84592),
+                    ("01 Executive", "All years | Calendar Days", [Calendar Days], 1096),
+                    ("01 Executive", "All years | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("01 Executive", "All years | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("01 Executive", "All years | Average Daily Collisions", [Average Daily Collisions], DIVIDE(306710, 1096)),
+                    ("01 Executive", "All years | Casualty Severity Share", [Casualty Severity Share], 1),
+                    ("01 Executive", "All years | Contribution to KSI", [Contribution to KSI], 1),
+                    ("01 Executive", "All years | Prior Comparison Year", [Prior Comparison Year], BLANK()),
+                    ("01 Executive", "All years | Prior Year Collisions", [Prior Year Collisions], BLANK()),
+                    ("01 Executive", "All years | Prior Year Casualties", [Prior Year Casualties], BLANK()),
+                    ("01 Executive", "All years | Prior Year KSI Casualties", [Prior Year KSI Casualties], BLANK()),
+                    ("01 Executive", "All years | Prior Year KSI Share", [Prior Year KSI Share], BLANK()),
+                    ("01 Executive", "All years | Collisions YoY Change", [Collisions YoY Change], BLANK()),
+                    ("01 Executive", "All years | Casualties YoY Change", [Casualties YoY Change], BLANK()),
+                    ("01 Executive", "All years | KSI YoY Change", [KSI YoY Change], BLANK()),
+                    ("01 Executive", "All years | KSI Share Change (pp)", [KSI Share Change (pp)], BLANK())
+                },
+            CALCULATETABLE(
+                {
+                    ("01 Executive", "2023 | Total Collisions", [Total Collisions], 104258),
+                    ("01 Executive", "2023 | Fatal Collisions", [Fatal Collisions], 1522),
+                    ("01 Executive", "2023 | Serious Collisions", [Serious Collisions], 23438),
+                    ("01 Executive", "2023 | Slight Collisions", [Slight Collisions], 79298),
+                    ("01 Executive", "2023 | Total Casualties", [Total Casualties], 132977),
+                    ("01 Executive", "2023 | Fatal Casualties", [Fatal Casualties], 1624),
+                    ("01 Executive", "2023 | Serious Casualties", [Serious Casualties], 26030),
+                    ("01 Executive", "2023 | Slight Casualties", [Slight Casualties], 105323),
+                    ("01 Executive", "2023 | KSI Casualties", [KSI Casualties], 27654),
+                    ("01 Executive", "2023 | Calendar Days", [Calendar Days], 365),
+                    ("01 Executive", "2023 | All Severity Casualties", [All Severity Casualties], 132977),
+                    ("01 Executive", "2023 | KSI Share", [KSI Share], DIVIDE(27654, 132977)),
+                    ("01 Executive", "2023 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(104258, 365)),
+                    ("01 Executive", "2023 | Casualty Severity Share", [Casualty Severity Share], 1),
+                    ("01 Executive", "2023 | Contribution to KSI", [Contribution to KSI], 1),
+                    ("01 Executive", "2023 | Prior Comparison Year", [Prior Comparison Year], BLANK()),
+                    ("01 Executive", "2023 | Prior Year Collisions", [Prior Year Collisions], BLANK()),
+                    ("01 Executive", "2023 | Prior Year Casualties", [Prior Year Casualties], BLANK()),
+                    ("01 Executive", "2023 | Prior Year KSI Casualties", [Prior Year KSI Casualties], BLANK()),
+                    ("01 Executive", "2023 | Prior Year KSI Share", [Prior Year KSI Share], BLANK()),
+                    ("01 Executive", "2023 | Collisions YoY Change", [Collisions YoY Change], BLANK()),
+                    ("01 Executive", "2023 | Casualties YoY Change", [Casualties YoY Change], BLANK()),
+                    ("01 Executive", "2023 | KSI YoY Change", [KSI YoY Change], BLANK()),
+                    ("01 Executive", "2023 | KSI Share Change (pp)", [KSI Share Change (pp)], BLANK())
+                },
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("01 Executive", "2024 | Total Collisions", [Total Collisions], 100927),
+                    ("01 Executive", "2024 | Fatal Collisions", [Fatal Collisions], 1502),
+                    ("01 Executive", "2024 | Serious Collisions", [Serious Collisions], 23567),
+                    ("01 Executive", "2024 | Slight Collisions", [Slight Collisions], 75858),
+                    ("01 Executive", "2024 | Total Casualties", [Total Casualties], 128272),
+                    ("01 Executive", "2024 | Fatal Casualties", [Fatal Casualties], 1602),
+                    ("01 Executive", "2024 | Serious Casualties", [Serious Casualties], 26040),
+                    ("01 Executive", "2024 | Slight Casualties", [Slight Casualties], 100630),
+                    ("01 Executive", "2024 | KSI Casualties", [KSI Casualties], 27642),
+                    ("01 Executive", "2024 | Calendar Days", [Calendar Days], 366),
+                    ("01 Executive", "2024 | All Severity Casualties", [All Severity Casualties], 128272),
+                    ("01 Executive", "2024 | KSI Share", [KSI Share], DIVIDE(27642, 128272)),
+                    ("01 Executive", "2024 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(100927, 366)),
+                    ("01 Executive", "2024 | Casualty Severity Share", [Casualty Severity Share], 1),
+                    ("01 Executive", "2024 | Contribution to KSI", [Contribution to KSI], 1),
+                    ("01 Executive", "2024 | Prior Comparison Year", [Prior Comparison Year], 2023),
+                    ("01 Executive", "2024 | Prior Year Collisions", [Prior Year Collisions], 104258),
+                    ("01 Executive", "2024 | Prior Year Casualties", [Prior Year Casualties], 132977),
+                    ("01 Executive", "2024 | Prior Year KSI Casualties", [Prior Year KSI Casualties], 27654),
+                    ("01 Executive", "2024 | Prior Year KSI Share", [Prior Year KSI Share], DIVIDE(27654, 132977)),
+                    ("01 Executive", "2024 | Collisions YoY Change", [Collisions YoY Change], DIVIDE(-3331, 104258)),
+                    ("01 Executive", "2024 | Casualties YoY Change", [Casualties YoY Change], DIVIDE(-4705, 132977)),
+                    ("01 Executive", "2024 | KSI YoY Change", [KSI YoY Change], DIVIDE(-12, 27654)),
+                    ("01 Executive", "2024 | KSI Share Change (pp)", [KSI Share Change (pp)], 100 * (DIVIDE(27642, 128272) - DIVIDE(27654, 132977)))
+                },
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("01 Executive", "2025 | Total Collisions", [Total Collisions], 101525),
+                    ("01 Executive", "2025 | Fatal Collisions", [Fatal Collisions], 1453),
+                    ("01 Executive", "2025 | Serious Collisions", [Serious Collisions], 25191),
+                    ("01 Executive", "2025 | Slight Collisions", [Slight Collisions], 74881),
+                    ("01 Executive", "2025 | Total Casualties", [Total Casualties], 127883),
+                    ("01 Executive", "2025 | Fatal Casualties", [Fatal Casualties], 1538),
+                    ("01 Executive", "2025 | Serious Casualties", [Serious Casualties], 27758),
+                    ("01 Executive", "2025 | Slight Casualties", [Slight Casualties], 98587),
+                    ("01 Executive", "2025 | KSI Casualties", [KSI Casualties], 29296),
+                    ("01 Executive", "2025 | Calendar Days", [Calendar Days], 365),
+                    ("01 Executive", "2025 | All Severity Casualties", [All Severity Casualties], 127883),
+                    ("01 Executive", "2025 | KSI Share", [KSI Share], DIVIDE(29296, 127883)),
+                    ("01 Executive", "2025 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(101525, 365)),
+                    ("01 Executive", "2025 | Casualty Severity Share", [Casualty Severity Share], 1),
+                    ("01 Executive", "2025 | Contribution to KSI", [Contribution to KSI], 1),
+                    ("01 Executive", "2025 | Prior Comparison Year", [Prior Comparison Year], 2024),
+                    ("01 Executive", "2025 | Prior Year Collisions", [Prior Year Collisions], 100927),
+                    ("01 Executive", "2025 | Prior Year Casualties", [Prior Year Casualties], 128272),
+                    ("01 Executive", "2025 | Prior Year KSI Casualties", [Prior Year KSI Casualties], 27642),
+                    ("01 Executive", "2025 | Prior Year KSI Share", [Prior Year KSI Share], DIVIDE(27642, 128272)),
+                    ("01 Executive", "2025 | Collisions YoY Change", [Collisions YoY Change], DIVIDE(598, 100927)),
+                    ("01 Executive", "2025 | Casualties YoY Change", [Casualties YoY Change], DIVIDE(-389, 128272)),
+                    ("01 Executive", "2025 | KSI YoY Change", [KSI YoY Change], DIVIDE(1654, 27642)),
+                    ("01 Executive", "2025 | KSI Share Change (pp)", [KSI Share Change (pp)], 100 * (DIVIDE(29296, 127883) - DIVIDE(27642, 128272)))
+                },
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Car occupants | Total Casualties", [Total Casualties], 205444),
+                    ("02 Road users", "All years / Car occupants | Fatal Casualties", [Fatal Casualties], 2018),
+                    ("02 Road users", "All years / Car occupants | Serious Casualties", [Serious Casualties], 30041),
+                    ("02 Road users", "All years / Car occupants | Slight Casualties", [Slight Casualties], 173385),
+                    ("02 Road users", "All years / Car occupants | KSI Casualties", [KSI Casualties], 32059),
+                    ("02 Road users", "All years / Car occupants | KSI Share", [KSI Share], DIVIDE(32059, 205444)),
+                    ("02 Road users", "All years / Car occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(32059, 84592))
+                },
+                TREATAS({"Car occupants"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Pedestrians | Total Casualties", [Total Casualties], 58417),
+                    ("02 Road users", "All years / Pedestrians | Fatal Casualties", [Fatal Casualties], 1178),
+                    ("02 Road users", "All years / Pedestrians | Serious Casualties", [Serious Casualties], 17048),
+                    ("02 Road users", "All years / Pedestrians | Slight Casualties", [Slight Casualties], 40191),
+                    ("02 Road users", "All years / Pedestrians | KSI Casualties", [KSI Casualties], 18226),
+                    ("02 Road users", "All years / Pedestrians | KSI Share", [KSI Share], DIVIDE(18226, 58417)),
+                    ("02 Road users", "All years / Pedestrians | Contribution to KSI", [Contribution to KSI], DIVIDE(18226, 84592))
+                },
+                TREATAS({"Pedestrians"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Motorcyclists | Total Casualties", [Total Casualties], 48385),
+                    ("02 Road users", "All years / Motorcyclists | Fatal Casualties", [Fatal Casualties], 1041),
+                    ("02 Road users", "All years / Motorcyclists | Serious Casualties", [Serious Casualties], 15910),
+                    ("02 Road users", "All years / Motorcyclists | Slight Casualties", [Slight Casualties], 31434),
+                    ("02 Road users", "All years / Motorcyclists | KSI Casualties", [KSI Casualties], 16951),
+                    ("02 Road users", "All years / Motorcyclists | KSI Share", [KSI Share], DIVIDE(16951, 48385)),
+                    ("02 Road users", "All years / Motorcyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(16951, 84592))
+                },
+                TREATAS({"Motorcyclists"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Cyclists | Total Casualties", [Total Casualties], 45590),
+                    ("02 Road users", "All years / Cyclists | Fatal Casualties", [Fatal Casualties], 248),
+                    ("02 Road users", "All years / Cyclists | Serious Casualties", [Serious Casualties], 11441),
+                    ("02 Road users", "All years / Cyclists | Slight Casualties", [Slight Casualties], 33901),
+                    ("02 Road users", "All years / Cyclists | KSI Casualties", [KSI Casualties], 11689),
+                    ("02 Road users", "All years / Cyclists | KSI Share", [KSI Share], DIVIDE(11689, 45590)),
+                    ("02 Road users", "All years / Cyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(11689, 84592))
+                },
+                TREATAS({"Cyclists"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Goods vehicle occupants | Total Casualties", [Total Casualties], 13395),
+                    ("02 Road users", "All years / Goods vehicle occupants | Fatal Casualties", [Fatal Casualties], 145),
+                    ("02 Road users", "All years / Goods vehicle occupants | Serious Casualties", [Serious Casualties], 2037),
+                    ("02 Road users", "All years / Goods vehicle occupants | Slight Casualties", [Slight Casualties], 11213),
+                    ("02 Road users", "All years / Goods vehicle occupants | KSI Casualties", [KSI Casualties], 2182),
+                    ("02 Road users", "All years / Goods vehicle occupants | KSI Share", [KSI Share], DIVIDE(2182, 13395)),
+                    ("02 Road users", "All years / Goods vehicle occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(2182, 84592))
+                },
+                TREATAS({"Goods vehicle occupants"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Personal powered transporters | Total Casualties", [Total Casualties], 3463),
+                    ("02 Road users", "All years / Personal powered transporters | Fatal Casualties", [Fatal Casualties], 21),
+                    ("02 Road users", "All years / Personal powered transporters | Serious Casualties", [Serious Casualties], 1096),
+                    ("02 Road users", "All years / Personal powered transporters | Slight Casualties", [Slight Casualties], 2346),
+                    ("02 Road users", "All years / Personal powered transporters | KSI Casualties", [KSI Casualties], 1117),
+                    ("02 Road users", "All years / Personal powered transporters | KSI Share", [KSI Share], DIVIDE(1117, 3463)),
+                    ("02 Road users", "All years / Personal powered transporters | Contribution to KSI", [Contribution to KSI], DIVIDE(1117, 84592))
+                },
+                TREATAS({"Personal powered transporters"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | Total Casualties", [Total Casualties], 7274),
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | Fatal Casualties", [Fatal Casualties], 15),
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | Serious Casualties", [Serious Casualties], 1044),
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | Slight Casualties", [Slight Casualties], 6215),
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | KSI Casualties", [KSI Casualties], 1059),
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | KSI Share", [KSI Share], DIVIDE(1059, 7274)),
+                    ("02 Road users", "All years / Bus, coach and minibus occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(1059, 84592))
+                },
+                TREATAS({"Bus, coach and minibus occupants"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Taxi / private hire occupants | Total Casualties", [Total Casualties], 4619),
+                    ("02 Road users", "All years / Taxi / private hire occupants | Fatal Casualties", [Fatal Casualties], 25),
+                    ("02 Road users", "All years / Taxi / private hire occupants | Serious Casualties", [Serious Casualties], 493),
+                    ("02 Road users", "All years / Taxi / private hire occupants | Slight Casualties", [Slight Casualties], 4101),
+                    ("02 Road users", "All years / Taxi / private hire occupants | KSI Casualties", [KSI Casualties], 518),
+                    ("02 Road users", "All years / Taxi / private hire occupants | KSI Share", [KSI Share], DIVIDE(518, 4619)),
+                    ("02 Road users", "All years / Taxi / private hire occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(518, 84592))
+                },
+                TREATAS({"Taxi / private hire occupants"}, 'FactCasualties'[road_user_group])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Other or unknown | Total Casualties", [Total Casualties], 1316),
+                    ("02 Road users", "All years / Other or unknown | Fatal Casualties", [Fatal Casualties], 25),
+                    ("02 Road users", "All years / Other or unknown | Serious Casualties", [Serious Casualties], 391),
+                    ("02 Road users", "All years / Other or unknown | Slight Casualties", [Slight Casualties], 900),
+                    ("02 Road users", "All years / Other or unknown | KSI Casualties", [KSI Casualties], 416),
+                    ("02 Road users", "All years / Other or unknown | KSI Share", [KSI Share], DIVIDE(416, 1316)),
+                    ("02 Road users", "All years / Other or unknown | Contribution to KSI", [Contribution to KSI], DIVIDE(416, 84592))
+                },
+                TREATAS({"Other or unknown"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Mobility scooter riders | Total Casualties", [Total Casualties], 804),
+                    ("02 Road users", "All years / Mobility scooter riders | Fatal Casualties", [Fatal Casualties], 38),
+                    ("02 Road users", "All years / Mobility scooter riders | Serious Casualties", [Serious Casualties], 188),
+                    ("02 Road users", "All years / Mobility scooter riders | Slight Casualties", [Slight Casualties], 578),
+                    ("02 Road users", "All years / Mobility scooter riders | KSI Casualties", [KSI Casualties], 226),
+                    ("02 Road users", "All years / Mobility scooter riders | KSI Share", [KSI Share], DIVIDE(226, 804)),
+                    ("02 Road users", "All years / Mobility scooter riders | Contribution to KSI", [Contribution to KSI], DIVIDE(226, 84592))
+                },
+                TREATAS({"Mobility scooter riders"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "All years / Other specified road users | Total Casualties", [Total Casualties], 425),
+                    ("02 Road users", "All years / Other specified road users | Fatal Casualties", [Fatal Casualties], 10),
+                    ("02 Road users", "All years / Other specified road users | Serious Casualties", [Serious Casualties], 139),
+                    ("02 Road users", "All years / Other specified road users | Slight Casualties", [Slight Casualties], 276),
+                    ("02 Road users", "All years / Other specified road users | KSI Casualties", [KSI Casualties], 149),
+                    ("02 Road users", "All years / Other specified road users | KSI Share", [KSI Share], DIVIDE(149, 425)),
+                    ("02 Road users", "All years / Other specified road users | Contribution to KSI", [Contribution to KSI], DIVIDE(149, 84592))
+                },
+                TREATAS({"Other specified road users"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Car occupants | Total Casualties", [Total Casualties], 71145),
+                    ("02 Road users", "2023 / Car occupants | Fatal Casualties", [Fatal Casualties], 717),
+                    ("02 Road users", "2023 / Car occupants | Serious Casualties", [Serious Casualties], 9839),
+                    ("02 Road users", "2023 / Car occupants | Slight Casualties", [Slight Casualties], 60589),
+                    ("02 Road users", "2023 / Car occupants | KSI Casualties", [KSI Casualties], 10556),
+                    ("02 Road users", "2023 / Car occupants | KSI Share", [KSI Share], DIVIDE(10556, 71145)),
+                    ("02 Road users", "2023 / Car occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(10556, 27654))
+                },
+                TREATAS({"Car occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Pedestrians | Total Casualties", [Total Casualties], 19263),
+                    ("02 Road users", "2023 / Pedestrians | Fatal Casualties", [Fatal Casualties], 405),
+                    ("02 Road users", "2023 / Pedestrians | Serious Casualties", [Serious Casualties], 5712),
+                    ("02 Road users", "2023 / Pedestrians | Slight Casualties", [Slight Casualties], 13146),
+                    ("02 Road users", "2023 / Pedestrians | KSI Casualties", [KSI Casualties], 6117),
+                    ("02 Road users", "2023 / Pedestrians | KSI Share", [KSI Share], DIVIDE(6117, 19263)),
+                    ("02 Road users", "2023 / Pedestrians | Contribution to KSI", [Contribution to KSI], DIVIDE(6117, 27654))
+                },
+                TREATAS({"Pedestrians"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Motorcyclists | Total Casualties", [Total Casualties], 16978),
+                    ("02 Road users", "2023 / Motorcyclists | Fatal Casualties", [Fatal Casualties], 315),
+                    ("02 Road users", "2023 / Motorcyclists | Serious Casualties", [Serious Casualties], 5142),
+                    ("02 Road users", "2023 / Motorcyclists | Slight Casualties", [Slight Casualties], 11521),
+                    ("02 Road users", "2023 / Motorcyclists | KSI Casualties", [KSI Casualties], 5457),
+                    ("02 Road users", "2023 / Motorcyclists | KSI Share", [KSI Share], DIVIDE(5457, 16978)),
+                    ("02 Road users", "2023 / Motorcyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(5457, 27654))
+                },
+                TREATAS({"Motorcyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Cyclists | Total Casualties", [Total Casualties], 14999),
+                    ("02 Road users", "2023 / Cyclists | Fatal Casualties", [Fatal Casualties], 87),
+                    ("02 Road users", "2023 / Cyclists | Serious Casualties", [Serious Casualties], 3641),
+                    ("02 Road users", "2023 / Cyclists | Slight Casualties", [Slight Casualties], 11271),
+                    ("02 Road users", "2023 / Cyclists | KSI Casualties", [KSI Casualties], 3728),
+                    ("02 Road users", "2023 / Cyclists | KSI Share", [KSI Share], DIVIDE(3728, 14999)),
+                    ("02 Road users", "2023 / Cyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(3728, 27654))
+                },
+                TREATAS({"Cyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Goods vehicle occupants | Total Casualties", [Total Casualties], 4568),
+                    ("02 Road users", "2023 / Goods vehicle occupants | Fatal Casualties", [Fatal Casualties], 53),
+                    ("02 Road users", "2023 / Goods vehicle occupants | Serious Casualties", [Serious Casualties], 651),
+                    ("02 Road users", "2023 / Goods vehicle occupants | Slight Casualties", [Slight Casualties], 3864),
+                    ("02 Road users", "2023 / Goods vehicle occupants | KSI Casualties", [KSI Casualties], 704),
+                    ("02 Road users", "2023 / Goods vehicle occupants | KSI Share", [KSI Share], DIVIDE(704, 4568)),
+                    ("02 Road users", "2023 / Goods vehicle occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(704, 27654))
+                },
+                TREATAS({"Goods vehicle occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Personal powered transporters | Total Casualties", [Total Casualties], 1117),
+                    ("02 Road users", "2023 / Personal powered transporters | Fatal Casualties", [Fatal Casualties], 6),
+                    ("02 Road users", "2023 / Personal powered transporters | Serious Casualties", [Serious Casualties], 315),
+                    ("02 Road users", "2023 / Personal powered transporters | Slight Casualties", [Slight Casualties], 796),
+                    ("02 Road users", "2023 / Personal powered transporters | KSI Casualties", [KSI Casualties], 321),
+                    ("02 Road users", "2023 / Personal powered transporters | KSI Share", [KSI Share], DIVIDE(321, 1117)),
+                    ("02 Road users", "2023 / Personal powered transporters | Contribution to KSI", [Contribution to KSI], DIVIDE(321, 27654))
+                },
+                TREATAS({"Personal powered transporters"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | Total Casualties", [Total Casualties], 2550),
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | Fatal Casualties", [Fatal Casualties], 4),
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | Serious Casualties", [Serious Casualties], 353),
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | Slight Casualties", [Slight Casualties], 2193),
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | KSI Casualties", [KSI Casualties], 357),
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | KSI Share", [KSI Share], DIVIDE(357, 2550)),
+                    ("02 Road users", "2023 / Bus, coach and minibus occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(357, 27654))
+                },
+                TREATAS({"Bus, coach and minibus occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Taxi / private hire occupants | Total Casualties", [Total Casualties], 1530),
+                    ("02 Road users", "2023 / Taxi / private hire occupants | Fatal Casualties", [Fatal Casualties], 8),
+                    ("02 Road users", "2023 / Taxi / private hire occupants | Serious Casualties", [Serious Casualties], 152),
+                    ("02 Road users", "2023 / Taxi / private hire occupants | Slight Casualties", [Slight Casualties], 1370),
+                    ("02 Road users", "2023 / Taxi / private hire occupants | KSI Casualties", [KSI Casualties], 160),
+                    ("02 Road users", "2023 / Taxi / private hire occupants | KSI Share", [KSI Share], DIVIDE(160, 1530)),
+                    ("02 Road users", "2023 / Taxi / private hire occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(160, 27654))
+                },
+                TREATAS({"Taxi / private hire occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Other or unknown | Total Casualties", [Total Casualties], 443),
+                    ("02 Road users", "2023 / Other or unknown | Fatal Casualties", [Fatal Casualties], 11),
+                    ("02 Road users", "2023 / Other or unknown | Serious Casualties", [Serious Casualties], 123),
+                    ("02 Road users", "2023 / Other or unknown | Slight Casualties", [Slight Casualties], 309),
+                    ("02 Road users", "2023 / Other or unknown | KSI Casualties", [KSI Casualties], 134),
+                    ("02 Road users", "2023 / Other or unknown | KSI Share", [KSI Share], DIVIDE(134, 443)),
+                    ("02 Road users", "2023 / Other or unknown | Contribution to KSI", [Contribution to KSI], DIVIDE(134, 27654))
+                },
+                TREATAS({"Other or unknown"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Mobility scooter riders | Total Casualties", [Total Casualties], 263),
+                    ("02 Road users", "2023 / Mobility scooter riders | Fatal Casualties", [Fatal Casualties], 16),
+                    ("02 Road users", "2023 / Mobility scooter riders | Serious Casualties", [Serious Casualties], 54),
+                    ("02 Road users", "2023 / Mobility scooter riders | Slight Casualties", [Slight Casualties], 193),
+                    ("02 Road users", "2023 / Mobility scooter riders | KSI Casualties", [KSI Casualties], 70),
+                    ("02 Road users", "2023 / Mobility scooter riders | KSI Share", [KSI Share], DIVIDE(70, 263)),
+                    ("02 Road users", "2023 / Mobility scooter riders | Contribution to KSI", [Contribution to KSI], DIVIDE(70, 27654))
+                },
+                TREATAS({"Mobility scooter riders"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2023 / Other specified road users | Total Casualties", [Total Casualties], 121),
+                    ("02 Road users", "2023 / Other specified road users | Fatal Casualties", [Fatal Casualties], 2),
+                    ("02 Road users", "2023 / Other specified road users | Serious Casualties", [Serious Casualties], 48),
+                    ("02 Road users", "2023 / Other specified road users | Slight Casualties", [Slight Casualties], 71),
+                    ("02 Road users", "2023 / Other specified road users | KSI Casualties", [KSI Casualties], 50),
+                    ("02 Road users", "2023 / Other specified road users | KSI Share", [KSI Share], DIVIDE(50, 121)),
+                    ("02 Road users", "2023 / Other specified road users | Contribution to KSI", [Contribution to KSI], DIVIDE(50, 27654))
+                },
+                TREATAS({"Other specified road users"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2023}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Car occupants | Total Casualties", [Total Casualties], 68378),
+                    ("02 Road users", "2024 / Car occupants | Fatal Casualties", [Fatal Casualties], 682),
+                    ("02 Road users", "2024 / Car occupants | Serious Casualties", [Serious Casualties], 10012),
+                    ("02 Road users", "2024 / Car occupants | Slight Casualties", [Slight Casualties], 57684),
+                    ("02 Road users", "2024 / Car occupants | KSI Casualties", [KSI Casualties], 10694),
+                    ("02 Road users", "2024 / Car occupants | KSI Share", [KSI Share], DIVIDE(10694, 68378)),
+                    ("02 Road users", "2024 / Car occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(10694, 27642))
+                },
+                TREATAS({"Car occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Pedestrians | Total Casualties", [Total Casualties], 19176),
+                    ("02 Road users", "2024 / Pedestrians | Fatal Casualties", [Fatal Casualties], 409),
+                    ("02 Road users", "2024 / Pedestrians | Serious Casualties", [Serious Casualties], 5505),
+                    ("02 Road users", "2024 / Pedestrians | Slight Casualties", [Slight Casualties], 13262),
+                    ("02 Road users", "2024 / Pedestrians | KSI Casualties", [KSI Casualties], 5914),
+                    ("02 Road users", "2024 / Pedestrians | KSI Share", [KSI Share], DIVIDE(5914, 19176)),
+                    ("02 Road users", "2024 / Pedestrians | Contribution to KSI", [Contribution to KSI], DIVIDE(5914, 27642))
+                },
+                TREATAS({"Pedestrians"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Motorcyclists | Total Casualties", [Total Casualties], 15960),
+                    ("02 Road users", "2024 / Motorcyclists | Fatal Casualties", [Fatal Casualties], 340),
+                    ("02 Road users", "2024 / Motorcyclists | Serious Casualties", [Serious Casualties], 5152),
+                    ("02 Road users", "2024 / Motorcyclists | Slight Casualties", [Slight Casualties], 10468),
+                    ("02 Road users", "2024 / Motorcyclists | KSI Casualties", [KSI Casualties], 5492),
+                    ("02 Road users", "2024 / Motorcyclists | KSI Share", [KSI Share], DIVIDE(5492, 15960)),
+                    ("02 Road users", "2024 / Motorcyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(5492, 27642))
+                },
+                TREATAS({"Motorcyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Cyclists | Total Casualties", [Total Casualties], 14549),
+                    ("02 Road users", "2024 / Cyclists | Fatal Casualties", [Fatal Casualties], 82),
+                    ("02 Road users", "2024 / Cyclists | Serious Casualties", [Serious Casualties], 3576),
+                    ("02 Road users", "2024 / Cyclists | Slight Casualties", [Slight Casualties], 10891),
+                    ("02 Road users", "2024 / Cyclists | KSI Casualties", [KSI Casualties], 3658),
+                    ("02 Road users", "2024 / Cyclists | KSI Share", [KSI Share], DIVIDE(3658, 14549)),
+                    ("02 Road users", "2024 / Cyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(3658, 27642))
+                },
+                TREATAS({"Cyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Goods vehicle occupants | Total Casualties", [Total Casualties], 4179),
+                    ("02 Road users", "2024 / Goods vehicle occupants | Fatal Casualties", [Fatal Casualties], 49),
+                    ("02 Road users", "2024 / Goods vehicle occupants | Serious Casualties", [Serious Casualties], 660),
+                    ("02 Road users", "2024 / Goods vehicle occupants | Slight Casualties", [Slight Casualties], 3470),
+                    ("02 Road users", "2024 / Goods vehicle occupants | KSI Casualties", [KSI Casualties], 709),
+                    ("02 Road users", "2024 / Goods vehicle occupants | KSI Share", [KSI Share], DIVIDE(709, 4179)),
+                    ("02 Road users", "2024 / Goods vehicle occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(709, 27642))
+                },
+                TREATAS({"Goods vehicle occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Personal powered transporters | Total Casualties", [Total Casualties], 1119),
+                    ("02 Road users", "2024 / Personal powered transporters | Fatal Casualties", [Fatal Casualties], 5),
+                    ("02 Road users", "2024 / Personal powered transporters | Serious Casualties", [Serious Casualties], 349),
+                    ("02 Road users", "2024 / Personal powered transporters | Slight Casualties", [Slight Casualties], 765),
+                    ("02 Road users", "2024 / Personal powered transporters | KSI Casualties", [KSI Casualties], 354),
+                    ("02 Road users", "2024 / Personal powered transporters | KSI Share", [KSI Share], DIVIDE(354, 1119)),
+                    ("02 Road users", "2024 / Personal powered transporters | Contribution to KSI", [Contribution to KSI], DIVIDE(354, 27642))
+                },
+                TREATAS({"Personal powered transporters"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | Total Casualties", [Total Casualties], 2455),
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | Fatal Casualties", [Fatal Casualties], 3),
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | Serious Casualties", [Serious Casualties], 338),
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | Slight Casualties", [Slight Casualties], 2114),
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | KSI Casualties", [KSI Casualties], 341),
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | KSI Share", [KSI Share], DIVIDE(341, 2455)),
+                    ("02 Road users", "2024 / Bus, coach and minibus occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(341, 27642))
+                },
+                TREATAS({"Bus, coach and minibus occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Taxi / private hire occupants | Total Casualties", [Total Casualties], 1490),
+                    ("02 Road users", "2024 / Taxi / private hire occupants | Fatal Casualties", [Fatal Casualties], 10),
+                    ("02 Road users", "2024 / Taxi / private hire occupants | Serious Casualties", [Serious Casualties], 174),
+                    ("02 Road users", "2024 / Taxi / private hire occupants | Slight Casualties", [Slight Casualties], 1306),
+                    ("02 Road users", "2024 / Taxi / private hire occupants | KSI Casualties", [KSI Casualties], 184),
+                    ("02 Road users", "2024 / Taxi / private hire occupants | KSI Share", [KSI Share], DIVIDE(184, 1490)),
+                    ("02 Road users", "2024 / Taxi / private hire occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(184, 27642))
+                },
+                TREATAS({"Taxi / private hire occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Other or unknown | Total Casualties", [Total Casualties], 551),
+                    ("02 Road users", "2024 / Other or unknown | Fatal Casualties", [Fatal Casualties], 7),
+                    ("02 Road users", "2024 / Other or unknown | Serious Casualties", [Serious Casualties], 159),
+                    ("02 Road users", "2024 / Other or unknown | Slight Casualties", [Slight Casualties], 385),
+                    ("02 Road users", "2024 / Other or unknown | KSI Casualties", [KSI Casualties], 166),
+                    ("02 Road users", "2024 / Other or unknown | KSI Share", [KSI Share], DIVIDE(166, 551)),
+                    ("02 Road users", "2024 / Other or unknown | Contribution to KSI", [Contribution to KSI], DIVIDE(166, 27642))
+                },
+                TREATAS({"Other or unknown"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Mobility scooter riders | Total Casualties", [Total Casualties], 270),
+                    ("02 Road users", "2024 / Mobility scooter riders | Fatal Casualties", [Fatal Casualties], 12),
+                    ("02 Road users", "2024 / Mobility scooter riders | Serious Casualties", [Serious Casualties], 65),
+                    ("02 Road users", "2024 / Mobility scooter riders | Slight Casualties", [Slight Casualties], 193),
+                    ("02 Road users", "2024 / Mobility scooter riders | KSI Casualties", [KSI Casualties], 77),
+                    ("02 Road users", "2024 / Mobility scooter riders | KSI Share", [KSI Share], DIVIDE(77, 270)),
+                    ("02 Road users", "2024 / Mobility scooter riders | Contribution to KSI", [Contribution to KSI], DIVIDE(77, 27642))
+                },
+                TREATAS({"Mobility scooter riders"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2024 / Other specified road users | Total Casualties", [Total Casualties], 145),
+                    ("02 Road users", "2024 / Other specified road users | Fatal Casualties", [Fatal Casualties], 3),
+                    ("02 Road users", "2024 / Other specified road users | Serious Casualties", [Serious Casualties], 50),
+                    ("02 Road users", "2024 / Other specified road users | Slight Casualties", [Slight Casualties], 92),
+                    ("02 Road users", "2024 / Other specified road users | KSI Casualties", [KSI Casualties], 53),
+                    ("02 Road users", "2024 / Other specified road users | KSI Share", [KSI Share], DIVIDE(53, 145)),
+                    ("02 Road users", "2024 / Other specified road users | Contribution to KSI", [Contribution to KSI], DIVIDE(53, 27642))
+                },
+                TREATAS({"Other specified road users"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2024}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Car occupants | Total Casualties", [Total Casualties], 65921),
+                    ("02 Road users", "2025 / Car occupants | Fatal Casualties", [Fatal Casualties], 619),
+                    ("02 Road users", "2025 / Car occupants | Serious Casualties", [Serious Casualties], 10190),
+                    ("02 Road users", "2025 / Car occupants | Slight Casualties", [Slight Casualties], 55112),
+                    ("02 Road users", "2025 / Car occupants | KSI Casualties", [KSI Casualties], 10809),
+                    ("02 Road users", "2025 / Car occupants | KSI Share", [KSI Share], DIVIDE(10809, 65921)),
+                    ("02 Road users", "2025 / Car occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(10809, 29296))
+                },
+                TREATAS({"Car occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Pedestrians | Total Casualties", [Total Casualties], 19978),
+                    ("02 Road users", "2025 / Pedestrians | Fatal Casualties", [Fatal Casualties], 364),
+                    ("02 Road users", "2025 / Pedestrians | Serious Casualties", [Serious Casualties], 5831),
+                    ("02 Road users", "2025 / Pedestrians | Slight Casualties", [Slight Casualties], 13783),
+                    ("02 Road users", "2025 / Pedestrians | KSI Casualties", [KSI Casualties], 6195),
+                    ("02 Road users", "2025 / Pedestrians | KSI Share", [KSI Share], DIVIDE(6195, 19978)),
+                    ("02 Road users", "2025 / Pedestrians | Contribution to KSI", [Contribution to KSI], DIVIDE(6195, 29296))
+                },
+                TREATAS({"Pedestrians"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Motorcyclists | Total Casualties", [Total Casualties], 15447),
+                    ("02 Road users", "2025 / Motorcyclists | Fatal Casualties", [Fatal Casualties], 386),
+                    ("02 Road users", "2025 / Motorcyclists | Serious Casualties", [Serious Casualties], 5616),
+                    ("02 Road users", "2025 / Motorcyclists | Slight Casualties", [Slight Casualties], 9445),
+                    ("02 Road users", "2025 / Motorcyclists | KSI Casualties", [KSI Casualties], 6002),
+                    ("02 Road users", "2025 / Motorcyclists | KSI Share", [KSI Share], DIVIDE(6002, 15447)),
+                    ("02 Road users", "2025 / Motorcyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(6002, 29296))
+                },
+                TREATAS({"Motorcyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Cyclists | Total Casualties", [Total Casualties], 16042),
+                    ("02 Road users", "2025 / Cyclists | Fatal Casualties", [Fatal Casualties], 79),
+                    ("02 Road users", "2025 / Cyclists | Serious Casualties", [Serious Casualties], 4224),
+                    ("02 Road users", "2025 / Cyclists | Slight Casualties", [Slight Casualties], 11739),
+                    ("02 Road users", "2025 / Cyclists | KSI Casualties", [KSI Casualties], 4303),
+                    ("02 Road users", "2025 / Cyclists | KSI Share", [KSI Share], DIVIDE(4303, 16042)),
+                    ("02 Road users", "2025 / Cyclists | Contribution to KSI", [Contribution to KSI], DIVIDE(4303, 29296))
+                },
+                TREATAS({"Cyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Goods vehicle occupants | Total Casualties", [Total Casualties], 4648),
+                    ("02 Road users", "2025 / Goods vehicle occupants | Fatal Casualties", [Fatal Casualties], 43),
+                    ("02 Road users", "2025 / Goods vehicle occupants | Serious Casualties", [Serious Casualties], 726),
+                    ("02 Road users", "2025 / Goods vehicle occupants | Slight Casualties", [Slight Casualties], 3879),
+                    ("02 Road users", "2025 / Goods vehicle occupants | KSI Casualties", [KSI Casualties], 769),
+                    ("02 Road users", "2025 / Goods vehicle occupants | KSI Share", [KSI Share], DIVIDE(769, 4648)),
+                    ("02 Road users", "2025 / Goods vehicle occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(769, 29296))
+                },
+                TREATAS({"Goods vehicle occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Personal powered transporters | Total Casualties", [Total Casualties], 1227),
+                    ("02 Road users", "2025 / Personal powered transporters | Fatal Casualties", [Fatal Casualties], 10),
+                    ("02 Road users", "2025 / Personal powered transporters | Serious Casualties", [Serious Casualties], 432),
+                    ("02 Road users", "2025 / Personal powered transporters | Slight Casualties", [Slight Casualties], 785),
+                    ("02 Road users", "2025 / Personal powered transporters | KSI Casualties", [KSI Casualties], 442),
+                    ("02 Road users", "2025 / Personal powered transporters | KSI Share", [KSI Share], DIVIDE(442, 1227)),
+                    ("02 Road users", "2025 / Personal powered transporters | Contribution to KSI", [Contribution to KSI], DIVIDE(442, 29296))
+                },
+                TREATAS({"Personal powered transporters"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | Total Casualties", [Total Casualties], 2269),
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | Fatal Casualties", [Fatal Casualties], 8),
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | Serious Casualties", [Serious Casualties], 353),
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | Slight Casualties", [Slight Casualties], 1908),
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | KSI Casualties", [KSI Casualties], 361),
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | KSI Share", [KSI Share], DIVIDE(361, 2269)),
+                    ("02 Road users", "2025 / Bus, coach and minibus occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(361, 29296))
+                },
+                TREATAS({"Bus, coach and minibus occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Taxi / private hire occupants | Total Casualties", [Total Casualties], 1599),
+                    ("02 Road users", "2025 / Taxi / private hire occupants | Fatal Casualties", [Fatal Casualties], 7),
+                    ("02 Road users", "2025 / Taxi / private hire occupants | Serious Casualties", [Serious Casualties], 167),
+                    ("02 Road users", "2025 / Taxi / private hire occupants | Slight Casualties", [Slight Casualties], 1425),
+                    ("02 Road users", "2025 / Taxi / private hire occupants | KSI Casualties", [KSI Casualties], 174),
+                    ("02 Road users", "2025 / Taxi / private hire occupants | KSI Share", [KSI Share], DIVIDE(174, 1599)),
+                    ("02 Road users", "2025 / Taxi / private hire occupants | Contribution to KSI", [Contribution to KSI], DIVIDE(174, 29296))
+                },
+                TREATAS({"Taxi / private hire occupants"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Other or unknown | Total Casualties", [Total Casualties], 322),
+                    ("02 Road users", "2025 / Other or unknown | Fatal Casualties", [Fatal Casualties], 7),
+                    ("02 Road users", "2025 / Other or unknown | Serious Casualties", [Serious Casualties], 109),
+                    ("02 Road users", "2025 / Other or unknown | Slight Casualties", [Slight Casualties], 206),
+                    ("02 Road users", "2025 / Other or unknown | KSI Casualties", [KSI Casualties], 116),
+                    ("02 Road users", "2025 / Other or unknown | KSI Share", [KSI Share], DIVIDE(116, 322)),
+                    ("02 Road users", "2025 / Other or unknown | Contribution to KSI", [Contribution to KSI], DIVIDE(116, 29296))
+                },
+                TREATAS({"Other or unknown"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Mobility scooter riders | Total Casualties", [Total Casualties], 271),
+                    ("02 Road users", "2025 / Mobility scooter riders | Fatal Casualties", [Fatal Casualties], 10),
+                    ("02 Road users", "2025 / Mobility scooter riders | Serious Casualties", [Serious Casualties], 69),
+                    ("02 Road users", "2025 / Mobility scooter riders | Slight Casualties", [Slight Casualties], 192),
+                    ("02 Road users", "2025 / Mobility scooter riders | KSI Casualties", [KSI Casualties], 79),
+                    ("02 Road users", "2025 / Mobility scooter riders | KSI Share", [KSI Share], DIVIDE(79, 271)),
+                    ("02 Road users", "2025 / Mobility scooter riders | Contribution to KSI", [Contribution to KSI], DIVIDE(79, 29296))
+                },
+                TREATAS({"Mobility scooter riders"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("02 Road users", "2025 / Other specified road users | Total Casualties", [Total Casualties], 159),
+                    ("02 Road users", "2025 / Other specified road users | Fatal Casualties", [Fatal Casualties], 5),
+                    ("02 Road users", "2025 / Other specified road users | Serious Casualties", [Serious Casualties], 41),
+                    ("02 Road users", "2025 / Other specified road users | Slight Casualties", [Slight Casualties], 113),
+                    ("02 Road users", "2025 / Other specified road users | KSI Casualties", [KSI Casualties], 46),
+                    ("02 Road users", "2025 / Other specified road users | KSI Share", [KSI Share], DIVIDE(46, 159)),
+                    ("02 Road users", "2025 / Other specified road users | Contribution to KSI", [Contribution to KSI], DIVIDE(46, 29296))
+                },
+                TREATAS({"Other specified road users"}, 'FactCasualties'[road_user_group]),
+                TREATAS({2025}, 'DimDate'[Year])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Total Casualties", [Total Casualties], 4764),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Fatal Casualties", [Fatal Casualties], 4764),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Serious Casualties", [Serious Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Slight Casualties", [Slight Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | KSI Casualties", [KSI Casualties], 4764),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Casualty Severity Share", [Casualty Severity Share], DIVIDE(4764, 389132)),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Contribution to KSI", [Contribution to KSI], 1),
+                    ("03 Filter behaviour", "casualty_severity = Fatal | Total Collisions", [Total Collisions], 306710)
+                },
+                TREATAS({1}, 'FactCasualties'[casualty_severity])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Total Casualties", [Total Casualties], 4764),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Fatal Casualties", [Fatal Casualties], 4764),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Serious Casualties", [Serious Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Slight Casualties", [Slight Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | KSI Casualties", [KSI Casualties], 4764),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Casualty Severity Share", [Casualty Severity Share], DIVIDE(4764, 389132)),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Contribution to KSI", [Contribution to KSI], 1),
+                    ("03 Filter behaviour", "casualty_severity_label = Fatal | Total Collisions", [Total Collisions], 306710)
+                },
+                TREATAS({"Fatal"}, 'FactCasualties'[casualty_severity_label])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_severity = Serious | Total Casualties", [Total Casualties], 79828),
+                    ("03 Filter behaviour", "casualty_severity = Serious | Fatal Casualties", [Fatal Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Serious | Serious Casualties", [Serious Casualties], 79828),
+                    ("03 Filter behaviour", "casualty_severity = Serious | Slight Casualties", [Slight Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Serious | KSI Casualties", [KSI Casualties], 79828),
+                    ("03 Filter behaviour", "casualty_severity = Serious | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("03 Filter behaviour", "casualty_severity = Serious | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("03 Filter behaviour", "casualty_severity = Serious | Casualty Severity Share", [Casualty Severity Share], DIVIDE(79828, 389132)),
+                    ("03 Filter behaviour", "casualty_severity = Serious | Contribution to KSI", [Contribution to KSI], 1),
+                    ("03 Filter behaviour", "casualty_severity = Serious | Total Collisions", [Total Collisions], 306710)
+                },
+                TREATAS({2}, 'FactCasualties'[casualty_severity])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Total Casualties", [Total Casualties], 79828),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Fatal Casualties", [Fatal Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Serious Casualties", [Serious Casualties], 79828),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Slight Casualties", [Slight Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | KSI Casualties", [KSI Casualties], 79828),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Casualty Severity Share", [Casualty Severity Share], DIVIDE(79828, 389132)),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Contribution to KSI", [Contribution to KSI], 1),
+                    ("03 Filter behaviour", "casualty_severity_label = Serious | Total Collisions", [Total Collisions], 306710)
+                },
+                TREATAS({"Serious"}, 'FactCasualties'[casualty_severity_label])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_severity = Slight | Total Casualties", [Total Casualties], 304540),
+                    ("03 Filter behaviour", "casualty_severity = Slight | Fatal Casualties", [Fatal Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Slight | Serious Casualties", [Serious Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Slight | Slight Casualties", [Slight Casualties], 304540),
+                    ("03 Filter behaviour", "casualty_severity = Slight | KSI Casualties", [KSI Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity = Slight | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("03 Filter behaviour", "casualty_severity = Slight | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("03 Filter behaviour", "casualty_severity = Slight | Casualty Severity Share", [Casualty Severity Share], DIVIDE(304540, 389132)),
+                    ("03 Filter behaviour", "casualty_severity = Slight | Contribution to KSI", [Contribution to KSI], 1),
+                    ("03 Filter behaviour", "casualty_severity = Slight | Total Collisions", [Total Collisions], 306710)
+                },
+                TREATAS({3}, 'FactCasualties'[casualty_severity])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Total Casualties", [Total Casualties], 304540),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Fatal Casualties", [Fatal Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Serious Casualties", [Serious Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Slight Casualties", [Slight Casualties], 304540),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | KSI Casualties", [KSI Casualties], 0),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | All Severity Casualties", [All Severity Casualties], 389132),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | KSI Share", [KSI Share], DIVIDE(84592, 389132)),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Casualty Severity Share", [Casualty Severity Share], DIVIDE(304540, 389132)),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Contribution to KSI", [Contribution to KSI], 1),
+                    ("03 Filter behaviour", "casualty_severity_label = Slight | Total Collisions", [Total Collisions], 306710)
+                },
+                TREATAS({"Slight"}, 'FactCasualties'[casualty_severity_label])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "Collision severity Slight | Total Collisions", [Total Collisions], 230037),
+                    ("03 Filter behaviour", "Collision severity Slight | Fatal Collisions", [Fatal Collisions], 0),
+                    ("03 Filter behaviour", "Collision severity Slight | Serious Collisions", [Serious Collisions], 0),
+                    ("03 Filter behaviour", "Collision severity Slight | Slight Collisions", [Slight Collisions], 230037),
+                    ("03 Filter behaviour", "Collision severity Slight | KSI Casualties", [KSI Casualties], 0),
+                    ("03 Filter behaviour", "Collision severity Slight | KSI Share", [KSI Share], 0)
+                },
+                TREATAS({"Slight"}, 'FactCollisions'[collision_severity_label])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | Total Collisions", [Total Collisions], 101525),
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | Total Casualties", [Total Casualties], 9445),
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | KSI Casualties", [KSI Casualties], 0),
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | All Severity Casualties", [All Severity Casualties], 15447),
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | KSI Share", [KSI Share], DIVIDE(6002, 15447)),
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | Contribution to KSI", [Contribution to KSI], DIVIDE(6002, 29296)),
+                    ("03 Filter behaviour", "2025 motorcyclists + Slight label | Casualty Severity Share", [Casualty Severity Share], DIVIDE(9445, 15447))
+                },
+                TREATAS({2025}, 'DimDate'[Year]),
+                TREATAS({"Motorcyclists"}, 'FactCasualties'[road_user_group]),
+                TREATAS({"Slight"}, 'FactCasualties'[casualty_severity_label])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_type pedestrian | Total Casualties", [Total Casualties], 58417),
+                    ("03 Filter behaviour", "casualty_type pedestrian | KSI Casualties", [KSI Casualties], 18226),
+                    ("03 Filter behaviour", "casualty_type pedestrian | Contribution to KSI", [Contribution to KSI], DIVIDE(18226, 84592))
+                },
+                TREATAS({0}, 'FactCasualties'[casualty_type])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "casualty_type_label pedestrian | Total Casualties", [Total Casualties], 58417),
+                    ("03 Filter behaviour", "casualty_type_label pedestrian | KSI Casualties", [KSI Casualties], 18226),
+                    ("03 Filter behaviour", "casualty_type_label pedestrian | Contribution to KSI", [Contribution to KSI], DIVIDE(18226, 84592))
+                },
+                TREATAS({"Pedestrian"}, 'FactCasualties'[casualty_type_label])
+            ),
+            CALCULATETABLE(
+                {
+                    ("03 Filter behaviour", "2025 empty group | Total Casualties", [Total Casualties], 0),
+                    ("03 Filter behaviour", "2025 empty group | KSI Casualties", [KSI Casualties], 0),
+                    ("03 Filter behaviour", "2025 empty group | KSI Share", [KSI Share], BLANK()),
+                    ("03 Filter behaviour", "2025 empty group | Casualty Severity Share", [Casualty Severity Share], BLANK())
+                },
+                TREATAS({2025}, 'DimDate'[Year]),
+                TREATAS({"__no_such_group__"}, 'FactCasualties'[road_user_group])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Month 2 | Total Collisions", [Total Collisions], 22250),
+                    ("04 Time and road geography", "Month 2 | Calendar Days", [Calendar Days], 85),
+                    ("04 Time and road geography", "Month 2 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(22250, 85)),
+                    ("04 Time and road geography", "Month 2 | Collisions YoY Change", [Collisions YoY Change], BLANK())
+                },
+                TREATAS({2}, 'DimDate'[MonthNumber])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Month 6 | Total Collisions", [Total Collisions], 27539),
+                    ("04 Time and road geography", "Month 6 | Calendar Days", [Calendar Days], 90),
+                    ("04 Time and road geography", "Month 6 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(27539, 90)),
+                    ("04 Time and road geography", "Month 6 | Collisions YoY Change", [Collisions YoY Change], BLANK())
+                },
+                TREATAS({6}, 'DimDate'[MonthNumber])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Month 9 | Total Collisions", [Total Collisions], 26436),
+                    ("04 Time and road geography", "Month 9 | Calendar Days", [Calendar Days], 90),
+                    ("04 Time and road geography", "Month 9 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(26436, 90)),
+                    ("04 Time and road geography", "Month 9 | Collisions YoY Change", [Collisions YoY Change], BLANK())
+                },
+                TREATAS({9}, 'DimDate'[MonthNumber])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Month 11 | Total Collisions", [Total Collisions], 27268),
+                    ("04 Time and road geography", "Month 11 | Calendar Days", [Calendar Days], 90),
+                    ("04 Time and road geography", "Month 11 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(27268, 90)),
+                    ("04 Time and road geography", "Month 11 | Collisions YoY Change", [Collisions YoY Change], BLANK())
+                },
+                TREATAS({11}, 'DimDate'[MonthNumber])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "February 2024 | Calendar Days", [Calendar Days], 29),
+                    ("04 Time and road geography", "February 2024 | Prior Comparison Year", [Prior Comparison Year], BLANK()),
+                    ("04 Time and road geography", "February 2024 | Prior Year Collisions", [Prior Year Collisions], BLANK()),
+                    ("04 Time and road geography", "February 2024 | Prior Year Casualties", [Prior Year Casualties], BLANK()),
+                    ("04 Time and road geography", "February 2024 | Prior Year KSI Casualties", [Prior Year KSI Casualties], BLANK()),
+                    ("04 Time and road geography", "February 2024 | Prior Year KSI Share", [Prior Year KSI Share], BLANK()),
+                    ("04 Time and road geography", "February 2024 | Collisions YoY Change", [Collisions YoY Change], BLANK()),
+                    ("04 Time and road geography", "February 2024 | Casualties YoY Change", [Casualties YoY Change], BLANK()),
+                    ("04 Time and road geography", "February 2024 | KSI YoY Change", [KSI YoY Change], BLANK()),
+                    ("04 Time and road geography", "February 2024 | KSI Share Change (pp)", [KSI Share Change (pp)], BLANK())
+                },
+                TREATAS({2024}, 'DimDate'[Year]),
+                TREATAS({2}, 'DimDate'[MonthNumber])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "speed_limit 60 | Total Collisions", [Total Collisions], 38147),
+                    ("04 Time and road geography", "speed_limit 60 | KSI Casualties", [KSI Casualties], 16106),
+                    ("04 Time and road geography", "speed_limit 60 | KSI share (rounded %)", ROUND([KSI Share] * 100, 2), 28.69),
+                    ("04 Time and road geography", "speed_limit 60 | Calendar Days", [Calendar Days], 1096),
+                    ("04 Time and road geography", "speed_limit 60 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(38147, 1096))
+                },
+                TREATAS({60}, 'FactCollisions'[speed_limit])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "road_type 6 | Total Collisions", [Total Collisions], 223453),
+                    ("04 Time and road geography", "road_type 6 | KSI Casualties", [KSI Casualties], 66064),
+                    ("04 Time and road geography", "road_type 6 | KSI share (rounded %)", ROUND([KSI Share] * 100, 2), 23.42),
+                    ("04 Time and road geography", "road_type 6 | Calendar Days", [Calendar Days], 1096),
+                    ("04 Time and road geography", "road_type 6 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(223453, 1096))
+                },
+                TREATAS({6}, 'FactCollisions'[road_type])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "light_conditions 1 | Total Collisions", [Total Collisions], 218605),
+                    ("04 Time and road geography", "light_conditions 1 | KSI Casualties", [KSI Casualties], 57268),
+                    ("04 Time and road geography", "light_conditions 1 | KSI share (rounded %)", ROUND([KSI Share] * 100, 2), 20.8),
+                    ("04 Time and road geography", "light_conditions 1 | Calendar Days", [Calendar Days], 1096),
+                    ("04 Time and road geography", "light_conditions 1 | Average Daily Collisions", [Average Daily Collisions], DIVIDE(218605, 1096))
+                },
+                TREATAS({1}, 'FactCollisions'[light_conditions])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Hour 17 | Total Collisions", [Total Collisions], 26877)
+                },
+                TREATAS({17}, 'FactCollisions'[collision_hour])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Hour 4 | Total Collisions", [Total Collisions], 1856)
+                },
+                TREATAS({4}, 'FactCollisions'[collision_hour])
+            ),
+            CALCULATETABLE(
+                {
+                    ("04 Time and road geography", "Birmingham | Total Collisions", [Total Collisions], 6802),
+                    ("04 Time and road geography", "Birmingham | Total Casualties", [Total Casualties], 9044),
+                    ("04 Time and road geography", "Birmingham | KSI Casualties", [KSI Casualties], 1505),
+                    ("04 Time and road geography", "Birmingham | KSI Share", [KSI Share], DIVIDE(1505, 9044))
+                },
+                TREATAS({"E08000025"}, 'FactCollisions'[local_authority_ons_district])
+            ),
+            {
+                    ("05 Fixed evidence", "All filters clear | Fixed Shortlist Candidate Count", [Fixed Shortlist Candidate Count], 10),
+                    ("05 Fixed evidence", "All filters clear | Fixed Shortlist KSI", [Fixed Shortlist KSI], 65619),
+                    ("05 Fixed evidence", "All filters clear | Fixed Overall KSI Share", [Fixed Overall KSI Share], DIVIDE(84592, 389132)),
+                    ("05 Fixed evidence", "All filters clear | Shortlist KSI Coverage", [Shortlist KSI Coverage], DIVIDE(65619, 84592)),
+                    ("05 Fixed evidence", "All filters clear | Candidate Collisions", [Candidate Collisions], 227536),
+                    ("05 Fixed evidence", "All filters clear | Candidate Casualties", [Candidate Casualties], 288799),
+                    ("05 Fixed evidence", "All filters clear | Candidate KSI Casualties", [Candidate KSI Casualties], 65619),
+                    ("05 Fixed evidence", "All filters clear | Candidate KSI Share", [Candidate KSI Share], DIVIDE(65619, 288799)),
+                    ("05 Fixed evidence", "All filters clear | Candidate Annual Casualties", [Candidate Annual Casualties], 288799),
+                    ("05 Fixed evidence", "All filters clear | Candidate Annual KSI", [Candidate Annual KSI], 65619),
+                    ("05 Fixed evidence", "All filters clear | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(65619, 288799)),
+                    ("05 Fixed evidence", "All filters clear | Candidate Recurrence Years", [Candidate Recurrence Years], BLANK()),
+                    ("05 Fixed evidence", "All filters clear | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], BLANK()),
+                    ("05 Fixed evidence", "All filters clear | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], BLANK()),
+                    ("05 Fixed evidence", "All filters clear | Selection prompt", IF([Selected Candidate] = "Select one investigation candidate", 1, 0), 1),
+                    ("05 Fixed evidence", "All filters clear | Selected Evidence Summary", IF(ISBLANK([Selected Evidence Summary]), BLANK(), 1), BLANK()),
+                    ("05 Fixed evidence", "All filters clear | Selected Investigation Hypothesis", IF(ISBLANK([Selected Investigation Hypothesis]), BLANK(), 1), BLANK()),
+                    ("05 Fixed evidence", "All filters clear | Selected Follow-up Evidence", IF(ISBLANK([Selected Follow-up Evidence]), BLANK(), 1), BLANK()),
+                    ("05 Fixed evidence", "All filters clear | Selected Data Quality Notes", IF(ISBLANK([Selected Data Quality Notes]), BLANK(), 1), BLANK())
+                },
+            CALCULATETABLE(
+                {
+                    ("05 Fixed evidence", "Main year and road + F-05 | Fixed Shortlist Candidate Count", [Fixed Shortlist Candidate Count], 10),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Fixed Shortlist KSI", [Fixed Shortlist KSI], 65619),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Fixed Overall KSI Share", [Fixed Overall KSI Share], DIVIDE(84592, 389132)),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Shortlist KSI Coverage", [Shortlist KSI Coverage], DIVIDE(65619, 84592)),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Candidate Casualties", [Candidate Casualties], 12642),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Candidate KSI Casualties", [Candidate KSI Casualties], 3934),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Candidate Annual KSI", [Candidate Annual KSI], 3934),
+                    ("05 Fixed evidence", "Main year and road + F-05 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(3934, 12642))
+                },
+                TREATAS({2025}, 'DimDate'[Year]),
+                TREATAS({60}, 'FactCollisions'[speed_limit]),
+                TREATAS({"F-05"}, 'InvestigationShortlist'[candidate_id])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-01 | Candidate Collisions", [Candidate Collisions], 89644),
+                    ("06 Candidate evidence", "F-01 | Candidate Casualties", [Candidate Casualties], 107703),
+                    ("06 Candidate evidence", "F-01 | Candidate KSI Casualties", [Candidate KSI Casualties], 22070),
+                    ("06 Candidate evidence", "F-01 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(22070, 107703)),
+                    ("06 Candidate evidence", "F-01 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-01 | Candidate Annual Casualties", [Candidate Annual Casualties], 107703),
+                    ("06 Candidate evidence", "F-01 | Candidate Annual KSI", [Candidate Annual KSI], 22070),
+                    ("06 Candidate evidence", "F-01 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(22070, 107703)),
+                    ("06 Candidate evidence", "F-01 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 91),
+                    ("06 Candidate evidence", "F-01 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 2.12),
+                    ("06 Candidate evidence", "F-01 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-01 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-01 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-01 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-01 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-01"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-01 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 37946),
+                    ("06 Candidate evidence", "F-01 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 7441),
+                    ("06 Candidate evidence", "F-01 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(7441, 37946))
+                },
+                TREATAS({"F-01"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-01 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 35093),
+                    ("06 Candidate evidence", "F-01 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 7097),
+                    ("06 Candidate evidence", "F-01 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(7097, 35093))
+                },
+                TREATAS({"F-01"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-01 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 34664),
+                    ("06 Candidate evidence", "F-01 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 7532),
+                    ("06 Candidate evidence", "F-01 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(7532, 34664))
+                },
+                TREATAS({"F-01"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-02 | Candidate Collisions", [Candidate Collisions], 24780),
+                    ("06 Candidate evidence", "F-02 | Candidate Casualties", [Candidate Casualties], 36567),
+                    ("06 Candidate evidence", "F-02 | Candidate KSI Casualties", [Candidate KSI Casualties], 10671),
+                    ("06 Candidate evidence", "F-02 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(10671, 36567)),
+                    ("06 Candidate evidence", "F-02 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-02 | Candidate Annual Casualties", [Candidate Annual Casualties], 36567),
+                    ("06 Candidate evidence", "F-02 | Candidate Annual KSI", [Candidate Annual KSI], 10671),
+                    ("06 Candidate evidence", "F-02 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(10671, 36567)),
+                    ("06 Candidate evidence", "F-02 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 71),
+                    ("06 Candidate evidence", "F-02 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 1.24),
+                    ("06 Candidate evidence", "F-02 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-02 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-02 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-02 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-02 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-02"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-02 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 12363),
+                    ("06 Candidate evidence", "F-02 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 3555),
+                    ("06 Candidate evidence", "F-02 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3555, 12363))
+                },
+                TREATAS({"F-02"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-02 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 12118),
+                    ("06 Candidate evidence", "F-02 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 3490),
+                    ("06 Candidate evidence", "F-02 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3490, 12118))
+                },
+                TREATAS({"F-02"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-02 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 12086),
+                    ("06 Candidate evidence", "F-02 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 3626),
+                    ("06 Candidate evidence", "F-02 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3626, 12086))
+                },
+                TREATAS({"F-02"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-03 | Candidate Collisions", [Candidate Collisions], 29335),
+                    ("06 Candidate evidence", "F-03 | Candidate Casualties", [Candidate Casualties], 36404),
+                    ("06 Candidate evidence", "F-03 | Candidate KSI Casualties", [Candidate KSI Casualties], 9090),
+                    ("06 Candidate evidence", "F-03 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(9090, 36404)),
+                    ("06 Candidate evidence", "F-03 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-03 | Candidate Annual Casualties", [Candidate Annual Casualties], 36404),
+                    ("06 Candidate evidence", "F-03 | Candidate Annual KSI", [Candidate Annual KSI], 9090),
+                    ("06 Candidate evidence", "F-03 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(9090, 36404)),
+                    ("06 Candidate evidence", "F-03 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], -139),
+                    ("06 Candidate evidence", "F-03 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 2.37),
+                    ("06 Candidate evidence", "F-03 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-03 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-03 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-03 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-03 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-03"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-03 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 13001),
+                    ("06 Candidate evidence", "F-03 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 3100),
+                    ("06 Candidate evidence", "F-03 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3100, 13001))
+                },
+                TREATAS({"F-03"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-03 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 12106),
+                    ("06 Candidate evidence", "F-03 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 3029),
+                    ("06 Candidate evidence", "F-03 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3029, 12106))
+                },
+                TREATAS({"F-03"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-03 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 11297),
+                    ("06 Candidate evidence", "F-03 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 2961),
+                    ("06 Candidate evidence", "F-03 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(2961, 11297))
+                },
+                TREATAS({"F-03"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-04 | Candidate Collisions", [Candidate Collisions], 29571),
+                    ("06 Candidate evidence", "F-04 | Candidate Casualties", [Candidate Casualties], 33084),
+                    ("06 Candidate evidence", "F-04 | Candidate KSI Casualties", [Candidate KSI Casualties], 6570),
+                    ("06 Candidate evidence", "F-04 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(6570, 33084)),
+                    ("06 Candidate evidence", "F-04 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-04 | Candidate Annual Casualties", [Candidate Annual Casualties], 33084),
+                    ("06 Candidate evidence", "F-04 | Candidate Annual KSI", [Candidate Annual KSI], 6570),
+                    ("06 Candidate evidence", "F-04 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(6570, 33084)),
+                    ("06 Candidate evidence", "F-04 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 732),
+                    ("06 Candidate evidence", "F-04 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 3.33),
+                    ("06 Candidate evidence", "F-04 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-04 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-04 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-04 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-04 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-04"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-04 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 10087),
+                    ("06 Candidate evidence", "F-04 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 1816),
+                    ("06 Candidate evidence", "F-04 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1816, 10087))
+                },
+                TREATAS({"F-04"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-04 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 11054),
+                    ("06 Candidate evidence", "F-04 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 2206),
+                    ("06 Candidate evidence", "F-04 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(2206, 11054))
+                },
+                TREATAS({"F-04"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-04 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 11943),
+                    ("06 Candidate evidence", "F-04 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 2548),
+                    ("06 Candidate evidence", "F-04 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(2548, 11943))
+                },
+                TREATAS({"F-04"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-05 | Candidate Collisions", [Candidate Collisions], 8370),
+                    ("06 Candidate evidence", "F-05 | Candidate Casualties", [Candidate Casualties], 12642),
+                    ("06 Candidate evidence", "F-05 | Candidate KSI Casualties", [Candidate KSI Casualties], 3934),
+                    ("06 Candidate evidence", "F-05 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(3934, 12642)),
+                    ("06 Candidate evidence", "F-05 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-05 | Candidate Annual Casualties", [Candidate Annual Casualties], 12642),
+                    ("06 Candidate evidence", "F-05 | Candidate Annual KSI", [Candidate Annual KSI], 3934),
+                    ("06 Candidate evidence", "F-05 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3934, 12642)),
+                    ("06 Candidate evidence", "F-05 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 148),
+                    ("06 Candidate evidence", "F-05 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 3.2),
+                    ("06 Candidate evidence", "F-05 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-05 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-05 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-05 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-05 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-05"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-05 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 4210),
+                    ("06 Candidate evidence", "F-05 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 1272),
+                    ("06 Candidate evidence", "F-05 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1272, 4210))
+                },
+                TREATAS({"F-05"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-05 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 4182),
+                    ("06 Candidate evidence", "F-05 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 1242),
+                    ("06 Candidate evidence", "F-05 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1242, 4182))
+                },
+                TREATAS({"F-05"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-05 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 4250),
+                    ("06 Candidate evidence", "F-05 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 1420),
+                    ("06 Candidate evidence", "F-05 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1420, 4250))
+                },
+                TREATAS({"F-05"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-06 | Candidate Collisions", [Candidate Collisions], 11228),
+                    ("06 Candidate evidence", "F-06 | Candidate Casualties", [Candidate Casualties], 15760),
+                    ("06 Candidate evidence", "F-06 | Candidate KSI Casualties", [Candidate KSI Casualties], 3665),
+                    ("06 Candidate evidence", "F-06 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(3665, 15760)),
+                    ("06 Candidate evidence", "F-06 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-06 | Candidate Annual Casualties", [Candidate Annual Casualties], 15760),
+                    ("06 Candidate evidence", "F-06 | Candidate Annual KSI", [Candidate Annual KSI], 3665),
+                    ("06 Candidate evidence", "F-06 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(3665, 15760)),
+                    ("06 Candidate evidence", "F-06 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 50),
+                    ("06 Candidate evidence", "F-06 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 1.67),
+                    ("06 Candidate evidence", "F-06 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-06 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-06 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-06 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-06 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-06"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-06 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 5360),
+                    ("06 Candidate evidence", "F-06 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 1212),
+                    ("06 Candidate evidence", "F-06 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1212, 5360))
+                },
+                TREATAS({"F-06"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-06 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 5202),
+                    ("06 Candidate evidence", "F-06 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 1191),
+                    ("06 Candidate evidence", "F-06 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1191, 5202))
+                },
+                TREATAS({"F-06"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-06 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 5198),
+                    ("06 Candidate evidence", "F-06 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 1262),
+                    ("06 Candidate evidence", "F-06 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1262, 5198))
+                },
+                TREATAS({"F-06"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-07 | Candidate Collisions", [Candidate Collisions], 9698),
+                    ("06 Candidate evidence", "F-07 | Candidate Casualties", [Candidate Casualties], 14920),
+                    ("06 Candidate evidence", "F-07 | Candidate KSI Casualties", [Candidate KSI Casualties], 2732),
+                    ("06 Candidate evidence", "F-07 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(2732, 14920)),
+                    ("06 Candidate evidence", "F-07 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-07 | Candidate Annual Casualties", [Candidate Annual Casualties], 14920),
+                    ("06 Candidate evidence", "F-07 | Candidate Annual KSI", [Candidate Annual KSI], 2732),
+                    ("06 Candidate evidence", "F-07 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(2732, 14920)),
+                    ("06 Candidate evidence", "F-07 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 68),
+                    ("06 Candidate evidence", "F-07 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 1.73),
+                    ("06 Candidate evidence", "F-07 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-07 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-07 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-07 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-07 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-07"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-07 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 5102),
+                    ("06 Candidate evidence", "F-07 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 877),
+                    ("06 Candidate evidence", "F-07 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(877, 5102))
+                },
+                TREATAS({"F-07"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-07 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 4824),
+                    ("06 Candidate evidence", "F-07 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 910),
+                    ("06 Candidate evidence", "F-07 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(910, 4824))
+                },
+                TREATAS({"F-07"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-07 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 4994),
+                    ("06 Candidate evidence", "F-07 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 945),
+                    ("06 Candidate evidence", "F-07 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(945, 4994))
+                },
+                TREATAS({"F-07"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-08 | Candidate Collisions", [Candidate Collisions], 10696),
+                    ("06 Candidate evidence", "F-08 | Candidate Casualties", [Candidate Casualties], 12358),
+                    ("06 Candidate evidence", "F-08 | Candidate KSI Casualties", [Candidate KSI Casualties], 2696),
+                    ("06 Candidate evidence", "F-08 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(2696, 12358)),
+                    ("06 Candidate evidence", "F-08 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-08 | Candidate Annual Casualties", [Candidate Annual Casualties], 12358),
+                    ("06 Candidate evidence", "F-08 | Candidate Annual KSI", [Candidate Annual KSI], 2696),
+                    ("06 Candidate evidence", "F-08 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(2696, 12358)),
+                    ("06 Candidate evidence", "F-08 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 212),
+                    ("06 Candidate evidence", "F-08 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 2.48),
+                    ("06 Candidate evidence", "F-08 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-08 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-08 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-08 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-08 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-08"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-08 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 3835),
+                    ("06 Candidate evidence", "F-08 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 766),
+                    ("06 Candidate evidence", "F-08 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(766, 3835))
+                },
+                TREATAS({"F-08"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-08 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 4166),
+                    ("06 Candidate evidence", "F-08 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 952),
+                    ("06 Candidate evidence", "F-08 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(952, 4166))
+                },
+                TREATAS({"F-08"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-08 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 4357),
+                    ("06 Candidate evidence", "F-08 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 978),
+                    ("06 Candidate evidence", "F-08 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(978, 4357))
+                },
+                TREATAS({"F-08"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-09 | Candidate Collisions", [Candidate Collisions], 5924),
+                    ("06 Candidate evidence", "F-09 | Candidate Casualties", [Candidate Casualties], 8900),
+                    ("06 Candidate evidence", "F-09 | Candidate KSI Casualties", [Candidate KSI Casualties], 2357),
+                    ("06 Candidate evidence", "F-09 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(2357, 8900)),
+                    ("06 Candidate evidence", "F-09 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-09 | Candidate Annual Casualties", [Candidate Annual Casualties], 8900),
+                    ("06 Candidate evidence", "F-09 | Candidate Annual KSI", [Candidate Annual KSI], 2357),
+                    ("06 Candidate evidence", "F-09 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(2357, 8900)),
+                    ("06 Candidate evidence", "F-09 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], 55),
+                    ("06 Candidate evidence", "F-09 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 1.64),
+                    ("06 Candidate evidence", "F-09 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-09 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-09 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-09 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-09 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-09"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-09 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 2939),
+                    ("06 Candidate evidence", "F-09 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 757),
+                    ("06 Candidate evidence", "F-09 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(757, 2939))
+                },
+                TREATAS({"F-09"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-09 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 2998),
+                    ("06 Candidate evidence", "F-09 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 788),
+                    ("06 Candidate evidence", "F-09 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(788, 2998))
+                },
+                TREATAS({"F-09"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-09 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 2963),
+                    ("06 Candidate evidence", "F-09 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 812),
+                    ("06 Candidate evidence", "F-09 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(812, 2963))
+                },
+                TREATAS({"F-09"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            )
+        ),
+        UNION(
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-10 | Candidate Collisions", [Candidate Collisions], 8290),
+                    ("06 Candidate evidence", "F-10 | Candidate Casualties", [Candidate Casualties], 10461),
+                    ("06 Candidate evidence", "F-10 | Candidate KSI Casualties", [Candidate KSI Casualties], 1834),
+                    ("06 Candidate evidence", "F-10 | Candidate KSI Share", [Candidate KSI Share], DIVIDE(1834, 10461)),
+                    ("06 Candidate evidence", "F-10 | Candidate Recurrence Years", [Candidate Recurrence Years], 3),
+                    ("06 Candidate evidence", "F-10 | Candidate Annual Casualties", [Candidate Annual Casualties], 10461),
+                    ("06 Candidate evidence", "F-10 | Candidate Annual KSI", [Candidate Annual KSI], 1834),
+                    ("06 Candidate evidence", "F-10 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(1834, 10461)),
+                    ("06 Candidate evidence", "F-10 | Candidate 2023-25 KSI Change", [Candidate 2023-25 KSI Change], -18),
+                    ("06 Candidate evidence", "F-10 | Candidate 2023-25 Share Change (pp)", [Candidate 2023-25 Share Change (pp)], 1.36),
+                    ("06 Candidate evidence", "F-10 | Selected Candidate", IF(NOT ISBLANK([Selected Candidate]) && [Selected Candidate] = SELECTEDVALUE('InvestigationShortlist'[candidate_display_label]), 1, 0), 1),
+                    ("06 Candidate evidence", "F-10 | Selected Evidence Summary", IF(NOT ISBLANK([Selected Evidence Summary]) && LEN(TRIM([Selected Evidence Summary])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-10 | Selected Investigation Hypothesis", IF(NOT ISBLANK([Selected Investigation Hypothesis]) && LEN(TRIM([Selected Investigation Hypothesis])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-10 | Selected Follow-up Evidence", IF(NOT ISBLANK([Selected Follow-up Evidence]) && LEN(TRIM([Selected Follow-up Evidence])) > 0, 1, 0), 1),
+                    ("06 Candidate evidence", "F-10 | Selected Data Quality Notes", IF(NOT ISBLANK([Selected Data Quality Notes]) && LEN(TRIM([Selected Data Quality Notes])) > 0, 1, 0), 1)
+                },
+                TREATAS({"F-10"}, 'InvestigationShortlist'[candidate_id])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-10 / 2023 | Candidate Annual Casualties", [Candidate Annual Casualties], 3703),
+                    ("06 Candidate evidence", "F-10 / 2023 | Candidate Annual KSI", [Candidate Annual KSI], 644),
+                    ("06 Candidate evidence", "F-10 / 2023 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(644, 3703))
+                },
+                TREATAS({"F-10"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2023}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-10 / 2024 | Candidate Annual Casualties", [Candidate Annual Casualties], 3420),
+                    ("06 Candidate evidence", "F-10 / 2024 | Candidate Annual KSI", [Candidate Annual KSI], 564),
+                    ("06 Candidate evidence", "F-10 / 2024 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(564, 3420))
+                },
+                TREATAS({"F-10"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2024}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("06 Candidate evidence", "F-10 / 2025 | Candidate Annual Casualties", [Candidate Annual Casualties], 3338),
+                    ("06 Candidate evidence", "F-10 / 2025 | Candidate Annual KSI", [Candidate Annual KSI], 626),
+                    ("06 Candidate evidence", "F-10 / 2025 | Candidate Annual KSI Share", [Candidate Annual KSI Share], DIVIDE(626, 3338))
+                },
+                TREATAS({"F-10"}, 'InvestigationShortlist'[candidate_id]),
+                TREATAS({2025}, 'InvestigationAnnual'[collision_year])
+            ),
+            CALCULATETABLE(
+                {
+                    ("05 Fixed evidence", "District recurrence under main year | District KSI", SUM('DistrictRecurrence'[total_ksi]), 84592)
+                },
+                TREATAS({2025}, 'DimDate'[Year])
+            )
+        )
+    )
+VAR __Tests =
+    SELECTCOLUMNS(
+        __Raw,
+        "Batch", [Value1],
+        "Test", [Value2],
+        "Actual", [Value3],
+        "Expected", [Value4]
+    )
+VAR __Checked =
+    ADDCOLUMNS(
+        __Tests,
+        "Status",
+        VAR __Actual = [Actual]
+        VAR __Expected = [Expected]
+        RETURN
+            IF(
+                IF(
+                    ISBLANK(__Expected),
+                    ISBLANK(__Actual),
+                    NOT ISBLANK(__Actual)
+                        && ABS(__Actual - __Expected) < 0.00000001
+                ),
+                "PASS", "FAIL"
+            )
+    )
+VAR __Summary =
+    GROUPBY(
+        __Checked,
+        [Batch],
+        "Passed", SUMX(CURRENTGROUP(), IF([Status] = "PASS", 1, 0)),
+        "Tests", COUNTX(CURRENTGROUP(), 1)
+    )
+RETURN
+    UNION(
+        SELECTCOLUMNS(
+            __Summary,
+            "Batch", [Batch],
+            "Test", "SUMMARY (passed / total)",
+            "Actual", [Passed],
+            "Expected", [Tests],
+            "Status", IF([Passed] = [Tests], "PASS", "FAIL")
+        ),
+        FILTER(__Checked, [Status] = "FAIL")
+    )
+ORDER BY [Batch], [Test]
