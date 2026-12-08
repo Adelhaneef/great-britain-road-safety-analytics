@@ -1,0 +1,104 @@
+DEFINE
+
+    // =====================================================
+    // PHASE H5.1 - CORE COUNT MEASURES
+    // =====================================================
+
+    // -----------------------------------------------------
+    // COLLISION MEASURES
+    // Grain: one recorded collision
+    // -----------------------------------------------------
+
+    MEASURE 'FactCollisions'[Total Collisions] =
+        COALESCE(
+            DISTINCTCOUNT(
+                'FactCollisions'[collision_index]
+            ),
+            0
+        )
+
+    MEASURE 'FactCollisions'[Fatal Collisions] =
+        CALCULATE(
+            [Total Collisions],
+            KEEPFILTERS(
+                'FactCollisions'[collision_severity] = 1
+            )
+        )
+
+    MEASURE 'FactCollisions'[Serious Collisions] =
+        CALCULATE(
+            [Total Collisions],
+            KEEPFILTERS(
+                'FactCollisions'[collision_severity] = 2
+            )
+        )
+
+    MEASURE 'FactCollisions'[Slight Collisions] =
+        CALCULATE(
+            [Total Collisions],
+            KEEPFILTERS(
+                'FactCollisions'[collision_severity] = 3
+            )
+        )
+
+    // -----------------------------------------------------
+    // CASUALTY MEASURES
+    // Grain: one recorded casualty
+    // -----------------------------------------------------
+
+    MEASURE 'FactCasualties'[Total Casualties] =
+        COALESCE(
+            COUNTROWS('FactCasualties'),
+            0
+        )
+
+    MEASURE 'FactCasualties'[Fatal Casualties] =
+        CALCULATE(
+            [Total Casualties],
+            KEEPFILTERS(
+                'FactCasualties'[casualty_severity] = 1
+            )
+        )
+
+    MEASURE 'FactCasualties'[Serious Casualties] =
+        CALCULATE(
+            [Total Casualties],
+            KEEPFILTERS(
+                'FactCasualties'[casualty_severity] = 2
+            )
+        )
+
+    MEASURE 'FactCasualties'[Slight Casualties] =
+        CALCULATE(
+            [Total Casualties],
+            KEEPFILTERS(
+                'FactCasualties'[casualty_severity] = 3
+            )
+        )
+
+    MEASURE 'FactCasualties'[KSI Casualties] =
+        CALCULATE(
+            [Total Casualties],
+            KEEPFILTERS(
+                'FactCasualties'[casualty_severity]
+                    IN { 1, 2 }
+            )
+        )
+
+// =========================================================
+// BASIC EXECUTION CHECK
+// Full numerical reconciliation is performed during H6.
+// =========================================================
+
+EVALUATE
+    ROW(
+        "Total Collisions", [Total Collisions],
+        "Fatal Collisions", [Fatal Collisions],
+        "Serious Collisions", [Serious Collisions],
+        "Slight Collisions", [Slight Collisions],
+        "Total Casualties", [Total Casualties],
+        "Fatal Casualties", [Fatal Casualties],
+        "Serious Casualties", [Serious Casualties],
+        "Slight Casualties", [Slight Casualties],
+        "KSI Casualties", [KSI Casualties]
+    )

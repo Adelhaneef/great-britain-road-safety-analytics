@@ -1,0 +1,191 @@
+DEFINE
+
+    // =============================================
+    // H5.2 - COMPOSITION AND CONTRIBUTION
+    // =============================================
+
+    MEASURE 'FactCasualties'[All Severity Casualties] =
+        CALCULATE(
+            [Total Casualties],
+            REMOVEFILTERS(
+                'FactCasualties'[casualty_severity],
+                'FactCasualties'[casualty_severity_label]
+            )
+        )
+
+    MEASURE 'FactCasualties'[KSI Share] =
+        DIVIDE(
+            CALCULATE(
+                [KSI Casualties],
+                REMOVEFILTERS(
+                    'FactCasualties'[casualty_severity],
+                    'FactCasualties'[casualty_severity_label]
+                )
+            ),
+            [All Severity Casualties]
+        )
+
+    MEASURE 'FactCasualties'[Casualty Severity Share] =
+        DIVIDE(
+            [Total Casualties],
+            [All Severity Casualties]
+        )
+
+    MEASURE 'FactCasualties'[Contribution to KSI] =
+        VAR GroupKSI =
+            CALCULATE(
+                [KSI Casualties],
+                REMOVEFILTERS(
+                    'FactCasualties'[casualty_severity],
+                    'FactCasualties'[casualty_severity_label]
+                )
+            )
+        VAR AllGroupsKSI =
+            CALCULATE(
+                [KSI Casualties],
+                REMOVEFILTERS(
+                    'FactCasualties'[casualty_severity],
+                    'FactCasualties'[casualty_severity_label],
+                    'FactCasualties'[road_user_group],
+                    'FactCasualties'[casualty_type],
+                    'FactCasualties'[casualty_type_label]
+                )
+            )
+        RETURN
+            DIVIDE(GroupKSI, AllGroupsKSI)
+
+
+    // =============================================
+    // H5.3 - CALENDAR AND TIME INTELLIGENCE
+    // =============================================
+
+    MEASURE 'DimDate'[Calendar Days] =
+        COALESCE(
+            COUNTROWS('DimDate'),
+            0
+        )
+
+    MEASURE 'FactCollisions'[Average Daily Collisions] =
+        DIVIDE(
+            [Total Collisions],
+            [Calendar Days]
+        )
+
+
+    // =============================================
+    // PRIOR YEAR ELIGIBILITY
+    // =============================================
+
+    MEASURE 'DimDate'[Prior Comparison Year] =
+        VAR CurrentYear =
+            SELECTEDVALUE('DimDate'[Year])
+        VAR FullYearDays =
+            CALCULATE(
+                [Calendar Days],
+                REMOVEFILTERS('DimDate'),
+                'DimDate'[Year] = CurrentYear
+            )
+        RETURN
+            IF(
+                CurrentYear IN {2024, 2025}
+                    && [Calendar Days] = FullYearDays,
+                CurrentYear - 1,
+                BLANK()
+            )
+
+
+    // =============================================
+    // PRIOR YEAR MEASURES
+    // =============================================
+
+    MEASURE 'FactCollisions'[Prior Year Collisions] =
+        VAR PrevYearValue = [Prior Comparison Year]
+        RETURN
+            IF(
+                NOT ISBLANK(PrevYearValue),
+                CALCULATE(
+                    [Total Collisions],
+                    REMOVEFILTERS('DimDate'),
+                    'DimDate'[Year] = PrevYearValue
+                )
+            )
+
+    MEASURE 'FactCasualties'[Prior Year Casualties] =
+        VAR PrevYearValue = [Prior Comparison Year]
+        RETURN
+            IF(
+                NOT ISBLANK(PrevYearValue),
+                CALCULATE(
+                    [Total Casualties],
+                    REMOVEFILTERS('DimDate'),
+                    'DimDate'[Year] = PrevYearValue
+                )
+            )
+
+    MEASURE 'FactCasualties'[Prior Year KSI Casualties] =
+        VAR PrevYearValue = [Prior Comparison Year]
+        RETURN
+            IF(
+                NOT ISBLANK(PrevYearValue),
+                CALCULATE(
+                    [KSI Casualties],
+                    REMOVEFILTERS('DimDate'),
+                    'DimDate'[Year] = PrevYearValue
+                )
+            )
+
+    MEASURE 'FactCasualties'[Prior Year KSI Share] =
+        VAR PrevYearValue = [Prior Comparison Year]
+        RETURN
+            IF(
+                NOT ISBLANK(PrevYearValue),
+                CALCULATE(
+                    [KSI Share],
+                    REMOVEFILTERS('DimDate'),
+                    'DimDate'[Year] = PrevYearValue
+                )
+            )
+
+
+    // =============================================
+    // YEAR-OVER-YEAR CHANGES
+    // =============================================
+
+    MEASURE 'FactCollisions'[Collisions YoY Change] =
+        DIVIDE(
+            [Total Collisions] - [Prior Year Collisions],
+            [Prior Year Collisions]
+        )
+
+    MEASURE 'FactCasualties'[Casualties YoY Change] =
+        DIVIDE(
+            [Total Casualties] - [Prior Year Casualties],
+            [Prior Year Casualties]
+        )
+
+    MEASURE 'FactCasualties'[KSI YoY Change] =
+        DIVIDE(
+            [KSI Casualties] - [Prior Year KSI Casualties],
+            [Prior Year KSI Casualties]
+        )
+
+    MEASURE 'FactCasualties'[KSI Share Change (pp)] =
+        VAR CurrentShare = [KSI Share]
+        VAR PreviousShare = [Prior Year KSI Share]
+        RETURN
+            IF(
+                NOT ISBLANK(CurrentShare)
+                    && NOT ISBLANK(PreviousShare),
+                100 * (CurrentShare - PreviousShare),
+                BLANK()
+            )
+
+
+EVALUATE
+    ROW(
+        "All Severity Casualties", [All Severity Casualties],
+        "KSI Share", [KSI Share],
+        "Calendar Days", [Calendar Days],
+        "Average Daily Collisions", [Average Daily Collisions],
+        "Contribution to KSI", [Contribution to KSI]
+    )

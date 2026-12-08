@@ -1,0 +1,172 @@
+DEFINE
+
+    // =============================================
+    // CANDIDATE COUNTS AND COMPOSITION
+    // =============================================
+
+    MEASURE 'InvestigationShortlist'[Candidate Collisions] =
+        SUM('InvestigationShortlist'[total_collisions])
+
+    MEASURE 'InvestigationShortlist'[Candidate Casualties] =
+        SUM('InvestigationShortlist'[total_casualties])
+
+    MEASURE 'InvestigationShortlist'[Candidate KSI Casualties] =
+        SUM('InvestigationShortlist'[ksi_casualties])
+
+    MEASURE 'InvestigationShortlist'[Candidate KSI Share] =
+        DIVIDE(
+            [Candidate KSI Casualties],
+            [Candidate Casualties]
+        )
+
+    MEASURE 'InvestigationShortlist'[Candidate Recurrence Years] =
+        IF(
+            HASONEVALUE('InvestigationShortlist'[candidate_id]),
+            SELECTEDVALUE('InvestigationShortlist'[recurrence_years])
+        )
+
+
+    // =============================================
+    // FIXED FULL-PERIOD EVIDENCE
+    // =============================================
+
+    MEASURE 'InvestigationShortlist'[Fixed Shortlist Candidate Count] =
+        CALCULATE(
+            DISTINCTCOUNT('InvestigationShortlist'[candidate_id]),
+            REMOVEFILTERS()
+        )
+
+    MEASURE 'InvestigationShortlist'[Fixed Shortlist KSI] =
+        CALCULATE(
+            [Candidate KSI Casualties],
+            REMOVEFILTERS()
+        )
+
+    MEASURE 'InvestigationShortlist'[Fixed Overall KSI Share] =
+        CALCULATE(
+            [KSI Share],
+            REMOVEFILTERS()
+        )
+
+    MEASURE 'InvestigationShortlist'[Shortlist KSI Coverage] =
+        DIVIDE(
+            [Fixed Shortlist KSI],
+            CALCULATE(
+                [KSI Casualties],
+                REMOVEFILTERS()
+            )
+        )
+
+
+    // =============================================
+    // CANDIDATE ANNUAL EVIDENCE
+    // =============================================
+
+    MEASURE 'InvestigationAnnual'[Candidate Annual Casualties] =
+        SUM('InvestigationAnnual'[total_casualties])
+
+    MEASURE 'InvestigationAnnual'[Candidate Annual KSI] =
+        SUM('InvestigationAnnual'[ksi_casualties])
+
+    MEASURE 'InvestigationAnnual'[Candidate Annual KSI Share] =
+        DIVIDE(
+            [Candidate Annual KSI],
+            [Candidate Annual Casualties]
+        )
+
+
+    // =============================================
+    // 2023 TO 2025 COMPARISONS
+    // =============================================
+
+    MEASURE 'InvestigationAnnual'[Candidate 2023-25 KSI Change] =
+        VAR KSI2023 =
+            CALCULATE(
+                [Candidate Annual KSI],
+                REMOVEFILTERS('InvestigationAnnual'[collision_year]),
+                'InvestigationAnnual'[collision_year] = 2023
+            )
+        VAR KSI2025 =
+            CALCULATE(
+                [Candidate Annual KSI],
+                REMOVEFILTERS('InvestigationAnnual'[collision_year]),
+                'InvestigationAnnual'[collision_year] = 2025
+            )
+        RETURN
+            IF(
+                HASONEVALUE('InvestigationShortlist'[candidate_id])
+                    && NOT ISBLANK(KSI2023)
+                    && NOT ISBLANK(KSI2025),
+                KSI2025 - KSI2023
+            )
+
+    MEASURE 'InvestigationAnnual'[Candidate 2023-25 Share Change (pp)] =
+        VAR Share2023 =
+            CALCULATE(
+                [Candidate Annual KSI Share],
+                REMOVEFILTERS('InvestigationAnnual'[collision_year]),
+                'InvestigationAnnual'[collision_year] = 2023
+            )
+        VAR Share2025 =
+            CALCULATE(
+                [Candidate Annual KSI Share],
+                REMOVEFILTERS('InvestigationAnnual'[collision_year]),
+                'InvestigationAnnual'[collision_year] = 2025
+            )
+        RETURN
+            IF(
+                HASONEVALUE('InvestigationShortlist'[candidate_id])
+                    && NOT ISBLANK(Share2023)
+                    && NOT ISBLANK(Share2025),
+                ROUND(Share2025 * 100, 2)
+                    - ROUND(Share2023 * 100, 2)
+            )
+
+
+    // =============================================
+    // SELECTED CANDIDATE INTERPRETATION
+    // =============================================
+
+    MEASURE 'InvestigationShortlist'[Selected Candidate] =
+        SELECTEDVALUE(
+            'InvestigationShortlist'[candidate_display_label],
+            "Select one investigation candidate"
+        )
+
+    MEASURE 'InvestigationShortlist'[Selected Evidence Summary] =
+        IF(
+            HASONEVALUE('InvestigationShortlist'[candidate_id]),
+            SELECTEDVALUE('InvestigationShortlist'[evidence_summary])
+        )
+
+    MEASURE 'InvestigationShortlist'[Selected Investigation Hypothesis] =
+        IF(
+            HASONEVALUE('InvestigationShortlist'[candidate_id]),
+            SELECTEDVALUE(
+                'InvestigationShortlist'[investigation_hypothesis]
+            )
+        )
+
+    MEASURE 'InvestigationShortlist'[Selected Follow-up Evidence] =
+        IF(
+            HASONEVALUE('InvestigationShortlist'[candidate_id]),
+            SELECTEDVALUE('InvestigationShortlist'[follow_up_evidence])
+        )
+
+    MEASURE 'InvestigationShortlist'[Selected Data Quality Notes] =
+        IF(
+            HASONEVALUE('InvestigationShortlist'[candidate_id]),
+            SELECTEDVALUE('InvestigationShortlist'[data_quality_notes])
+        )
+
+
+EVALUATE
+    ROW(
+        "Fixed Candidates", [Fixed Shortlist Candidate Count],
+        "Fixed Shortlist KSI", [Fixed Shortlist KSI],
+        "Fixed Overall KSI Share", [Fixed Overall KSI Share],
+        "Shortlist KSI Coverage", [Shortlist KSI Coverage],
+        "Shortlist Collisions", [Candidate Collisions],
+        "Shortlist Casualties", [Candidate Casualties],
+        "Annual KSI", [Candidate Annual KSI]
+    )
