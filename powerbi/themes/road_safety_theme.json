@@ -1,0 +1,39 @@
+
+{
+  "name": "Great Britain Road Safety",
+  "dataColors": [
+    "#163E56",
+    "#34858D",
+    "#799DB3",
+    "#D99A38",
+    "#B73E45",
+    "#64748B",
+    "#526D82",
+    "#946114"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#243447",
+  "tableAccent": "#163E56",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 32,
+      "color": "#163E56"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#243447"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#163E56"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#243447"
+    }
+  }
+}
